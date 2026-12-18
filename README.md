@@ -79,7 +79,7 @@ A company name containing "fail" makes it send a `failed` event instead.
 - [x] Step 3: jobs, the n8n trigger and the authenticated callbacks
 - [x] Step 4: report templates (email-safe HTML and plain text, escaped model output, http(s)-only links)
 - [x] Step 5: Gmail sending (retries on 429/5xx, revoked grants detected) and the watchdog (stale jobs and stuck emails)
-- [x] Step 6: n8n research and LLM workflow (built and unit-tested; end-to-end run pending the API keys)
+- [x] Step 6: n8n research and LLM workflow, published to the running n8n; Bedrock verified through n8n
 
-Not yet run against live services: a real Gmail send, which needs one consent in a browser, and a real n8n run, which needs
-`SERPER_API_KEY` and `AWS_BEARER_TOKEN_BEDROCK`.
+Live status: Gmail sending verified. The live n8n run reaches the backend and calls back; it stops at web search
+(`research_failed`) until `SERPER_API_KEY` is in `.env` and `python -m scripts.n8n_setup` is run again.

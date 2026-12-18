@@ -57,13 +57,14 @@ const llm = s.llmProvider === 'mantle'
       provider: 'mantle',
       model: s.mantleModelId,
       url: `https://bedrock-mantle.${s.awsRegion}.api.aws/anthropic/v1/messages`,
-      headers: { 'anthropic-version': '2026-10-21' },
+      headers: { 'content-type': 'application/json', 'anthropic-version': '2026-10-21' },
     }
   : {
       provider: 'runtime',
       model: s.runtimeModelId,
       url: `https://bedrock-runtime.${s.awsRegion}.amazonaws.com/model/${encodeURIComponent(s.runtimeModelId)}/invoke`,
-      headers: { accept: 'application/json' },
+      // An explicit content-type: n8n's AWS (IAM) signer would otherwise send form encoding.
+      headers: { accept: 'application/json', 'content-type': 'application/json' },
     };
 
 return [{

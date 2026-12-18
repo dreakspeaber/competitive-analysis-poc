@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     serper_api_key: SecretStr = SecretStr("")
     aws_bearer_token_bedrock: SecretStr = SecretStr("")
     aws_region: str = "us-east-1"
+    # How n8n signs Bedrock calls: "api_key" (AWS_BEARER_TOKEN_BEDROCK) or "iam" (the keys of AWS_PROFILE).
+    bedrock_auth: str = "api_key"
+    aws_profile: str = "default"
+    # A Claude model or inference profile ID this AWS account can invoke.
+    bedrock_model_id: str = "global.anthropic.claude-opus-5-5"
 
     callback_token_ttl_minutes: int = 30
     stale_job_minutes: int = 10

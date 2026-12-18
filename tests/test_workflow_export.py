@@ -39,3 +39,27 @@ def test_callbacks_send_both_secrets():
 def test_workflow_ends_before_the_backend_watchdog():
     assert WORKFLOW["settings"]["executionTimeout"] < settings.stale_job_minutes * 60
     assert WORKFLOW["active"] is False
+
+
+def test_setup_switches_llm_nodes_to_iam_signing(monkeypatch):
+    from scripts import n8n_setup
+
+    monkeypatch.setattr(settings, "bedrock_auth", "iam")
+    monkeypatch.setattr(settings, "aws_region", "ap-south-1")
+    monkeypatch.setattr(settings, "bedrock_model_id", "global.anthropic.claude-opus-4-6-v1")
+    nodes = {n["name"]: n for n in json.loads(n8n_setup.workflow_payload())["nodes"]}
+    for name in ("LLM pass 1", "LLM pass 2"):
+        assert nodes[name]["parameters"]["authentication"] == "predefinedCredentialType"
+        assert nodes[name]["parameters"]["nodeCredentialType"] == "aws"
+        assert nodes[name]["credentials"] == {"aws": {"id": "awsIamCred000001", "name": "AWS IAM (Bedrock)"}}
+    config = nodes["Config"]["parameters"]["jsCode"]
+    assert "awsRegion: 'ap-south-1'" in config and "runtimeModelId: 'global.anthropic.claude-opus-4-6-v1'" in config
+    assert "'content-type': 'application/json'" in config  # n8n's SigV4 signer defaults to form encoding
+
+
+def test_setup_keeps_api_key_auth_by_default(monkeypatch):
+    from scripts import n8n_setup
+
+    monkeypatch.setattr(settings, "bedrock_auth", "api_key")
+    nodes = {n["name"]: n for n in json.loads(n8n_setup.workflow_payload())["nodes"]}
+    assert nodes["LLM pass 1"]["credentials"]["httpHeaderAuth"]["name"] == "Bedrock API key"

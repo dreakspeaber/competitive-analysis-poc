@@ -11,21 +11,32 @@ node --test n8n/tests/*.test.mjs  # runs every Code node against sample data, ou
 
 ## Run it locally
 
-1. Put the secrets in `.env` (see `.env.example`): `N8N_TRIGGER_SECRET`, `N8N_CALLBACK_SECRET`,
-   `SERPER_API_KEY`, `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION`.
-2. `docker compose -f n8n/docker-compose.yml up -d`, open http://localhost:5678 and create the owner account.
-3. `python -m scripts.n8n_setup` creates the four credentials, imports the workflow, publishes it
-   and checks that the webhook rejects calls without `X-Trigger-Secret`. Run it again after any change.
+1. Put the settings in `.env` (see `.env.example`): `N8N_TRIGGER_SECRET`, `N8N_CALLBACK_SECRET`,
+   `SERPER_API_KEY`, `AWS_REGION`, `BEDROCK_MODEL_ID`, and either `AWS_BEARER_TOKEN_BEDROCK`
+   (`BEDROCK_AUTH=api_key`) or an AWS CLI profile (`BEDROCK_AUTH=iam`, `AWS_PROFILE`).
+2. Pick the n8n: `N8N_HOST` and `N8N_PORT` say where it answers. Set `N8N_CONTAINER` to the name of an
+   n8n container you already run, or leave it empty and start the bundled one with
+   `docker compose --env-file .env -f n8n/docker-compose.yml up -d` (then create the owner account in the UI).
+3. `python -m scripts.n8n_setup` loads the credentials over stdin, imports the workflow (with your region,
+   model and Bedrock auth), publishes it, restarts n8n and checks that the webhook rejects calls without
+   `X-Trigger-Secret`. Run it again after any change. n8n will not publish while a credential is missing,
+   so a key not yet in `.env` is loaded as a placeholder and the run fails at that step with a clear error.
+4. `python -m scripts.n8n_setup --check-bedrock` makes one Claude call through the workflow's own LLM node
+   (it adds a small "Competitive analysis: Bedrock check" workflow to n8n).
+
+To see which Claude models your AWS account can call: `aws bedrock list-inference-profiles --region <region>`,
+then try one with `aws bedrock-runtime invoke-model`. Listed is not the same as enabled.
 
 The secrets live only in n8n credentials. The workflow JSON names credentials by ID and name and
 holds no values (`tests/test_workflow_export.py` checks this).
 
-| Credential | Type | Header |
+| Credential | Type | Used for |
 |---|---|---|
-| Trigger secret | Header Auth | `X-Trigger-Secret` |
-| Callback secret | Header Auth | `X-N8N-Secret` |
+| Trigger secret | Header Auth | `X-Trigger-Secret` on the webhook |
+| Callback secret | Header Auth | `X-N8N-Secret` on the callbacks |
 | Serper | Header Auth | `X-API-KEY` |
-| Bedrock API key | Header Auth | `Authorization: Bearer <key>` |
+| Bedrock API key | Header Auth | `Authorization: Bearer <key>` (`BEDROCK_AUTH=api_key`) |
+| AWS IAM (Bedrock) | AWS (IAM) | SigV4 signing with the profile's keys (`BEDROCK_AUTH=iam`) |
 
 ## What it does
 
