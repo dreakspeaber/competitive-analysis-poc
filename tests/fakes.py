@@ -134,6 +134,7 @@ def job_request(**over) -> dict:
         "company": {"name": "Acme CRM", "website": "acme.example"},
         "competitors": [{"name": "Rival One", "website": "https://rival1.example"}, {"name": "Rival Two"}],
         "priorities": ["pricing", "features"],
+        "recipient_email": "manager@acme.example",
     }
     body.update(over)
     return body

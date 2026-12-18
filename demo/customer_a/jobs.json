@@ -1,0 +1,260 @@
+{
+  "customer": {
+    "name": "Customer A"
+  },
+  "jobs": [
+    {
+      "id": "82755bce-2f3a-4c27-accc-b751d4f6ac6e",
+      "status": "failed",
+      "request": {
+        "company": {
+          "name": "Pipedrive",
+          "website": "https://www.pipedrive.com"
+        },
+        "competitors": [
+          {
+            "name": "HubSpot CRM",
+            "website": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "name": "Zoho CRM",
+            "website": "https://www.zoho.com/crm/"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ]
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": null,
+      "n8n_execution_id": null,
+      "error_code": "n8n_unreachable",
+      "error_message": "Could not reach n8n: ConnectError",
+      "created_at": "2026-12-18T09:41:39.382919Z",
+      "started_at": null,
+      "finished_at": "2026-12-18T09:41:39.396208Z",
+      "has_result": false
+    },
+    {
+      "id": "11e44fa3-ef64-4160-bddd-f04f00f12260",
+      "status": "completed",
+      "request": {
+        "company": {
+          "name": "Pipedrive",
+          "website": "https://www.pipedrive.com"
+        },
+        "competitors": [
+          {
+            "name": "HubSpot CRM",
+            "website": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "name": "Zoho CRM",
+            "website": "https://www.zoho.com/crm/"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ]
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": "claude-opus-4-6",
+      "n8n_execution_id": "7",
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-12-18T09:47:07.121259Z",
+      "started_at": "2026-12-18T09:47:07.236262Z",
+      "finished_at": "2026-12-18T09:48:13.806574Z",
+      "has_result": true
+    },
+    {
+      "id": "6eea3b92-0281-44f0-83f3-273ae315dab5",
+      "status": "completed",
+      "request": {
+        "company": {
+          "name": "Pipedrive",
+          "website": "https://www.pipedrive.com"
+        },
+        "competitors": [
+          {
+            "name": "HubSpot CRM",
+            "website": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "name": "Zoho CRM",
+            "website": "https://www.zoho.com/crm/"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ]
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": "claude-opus-4-6",
+      "n8n_execution_id": "8",
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-12-18T09:53:31.753845Z",
+      "started_at": "2026-12-18T09:53:31.872602Z",
+      "finished_at": "2026-12-18T09:54:41.334350Z",
+      "has_result": true
+    },
+    {
+      "id": "fccdfb85-303f-474c-97f5-fe631a4b6cd6",
+      "status": "completed",
+      "request": {
+        "company": {
+          "name": "Pipedrive",
+          "website": "https://www.pipedrive.com"
+        },
+        "competitors": [
+          {
+            "name": "HubSpot CRM",
+            "website": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "name": "Zoho CRM",
+            "website": "https://www.zoho.com/crm/"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ]
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": "claude-opus-4-6",
+      "n8n_execution_id": "9",
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-12-18T09:55:25.216391Z",
+      "started_at": "2026-12-18T09:55:25.516419Z",
+      "finished_at": "2026-12-18T09:56:47.404005Z",
+      "has_result": true
+    },
+    {
+      "id": "c4b978d4-2caa-4f2d-8cb8-d3672fe696f8",
+      "status": "completed",
+      "request": {
+        "company": {
+          "name": "Pipedrive",
+          "website": "https://www.pipedrive.com"
+        },
+        "competitors": [
+          {
+            "name": "HubSpot CRM",
+            "website": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "name": "Zoho CRM",
+            "website": "https://www.zoho.com/crm/"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ],
+        "currency": null
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": "claude-opus-4-6",
+      "n8n_execution_id": "10",
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-12-18T10:10:14.950107Z",
+      "started_at": "2026-12-18T10:10:15.147483Z",
+      "finished_at": "2026-12-18T10:11:40.035593Z",
+      "has_result": true
+    },
+    {
+      "id": "cc78ce47-24e5-419b-ae1f-d703f3202d1b",
+      "status": "completed",
+      "request": {
+        "company": {
+          "name": "Pipedrive",
+          "website": "https://www.pipedrive.com"
+        },
+        "competitors": [
+          {
+            "name": "HubSpot CRM",
+            "website": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "name": "Zoho CRM",
+            "website": "https://www.zoho.com/crm/"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ]
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": "claude-opus-4-6",
+      "n8n_execution_id": "11",
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-12-18T10:12:56.024364Z",
+      "started_at": "2026-12-18T10:12:56.157111Z",
+      "finished_at": "2026-12-18T10:14:29.090388Z",
+      "has_result": true
+    },
+    {
+      "id": "a468bcfd-133e-480c-a003-c8175de31812",
+      "status": "completed",
+      "request": {
+        "company": {
+          "name": "Notion",
+          "website": "notion.so"
+        },
+        "competitors": [
+          {
+            "name": "Coda",
+            "website": "coda.io"
+          },
+          {
+            "name": "Confluence",
+            "website": "atlassian.com/software/confluence"
+          }
+        ],
+        "priorities": [
+          "pricing",
+          "features"
+        ]
+      },
+      "recipient_email": null,
+      "send_on_complete": false,
+      "model": "claude-opus-4-6",
+      "n8n_execution_id": "12",
+      "error_code": null,
+      "error_message": null,
+      "created_at": "2026-12-18T10:49:06.053920Z",
+      "started_at": "2026-12-18T10:49:06.123152Z",
+      "finished_at": "2026-12-18T10:50:26.439101Z",
+      "has_result": true
+    }
+  ],
+  "emails": [
+    {
+      "id": "e48d4054-9f48-48fe-a65e-016bb6fba980",
+      "recipient_email": "abhijith.vk.official@gmail.com",
+      "gmail_message_id": "1a288cb3b5ac1fa3",
+      "error_message": null,
+      "sent_at": "2026-12-18T10:55:50.161224Z",
+      "job_id": "a468bcfd-133e-480c-a003-c8175de31812",
+      "sender_email": "test001abhi@gmail.com",
+      "status": "sent",
+      "error_code": null,
+      "created_at": "2026-12-18T10:55:48.106461Z"
+    }
+  ]
+}

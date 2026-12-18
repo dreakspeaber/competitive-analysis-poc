@@ -1,0 +1,1031 @@
+{
+  "executive_summary": "Notion competes directly with Coda and Confluence in the collaborative workspace market. On pricing, Notion's paid tiers (USD 10–20 per user/month) sit between Confluence's lower entry point (USD 5.78) and Coda's Team plan (USD 40), though Coda's Doc Maker-only billing model can reduce effective costs for teams with many viewers. Feature-wise, Notion lists 326 features and 1,900+ embeds, while Coda counters with 600+ integrations and flexible table views, and Confluence leverages deep Jira integration and Atlassian ecosystem tools. Notion's AI capabilities—custom agents, enterprise search, and multi-model support—are a key differentiator, but Confluence's Rovo AI and MCP Server are closing the gap. Coda's rebrand to Superhuman Docs signals an aggressive repositioning that Notion should monitor. Notion's main risk is being perceived as complex and slower than alternatives, as noted in third-party reviews.",
+  "profiles": [
+    {
+      "name": "Notion",
+      "role": "customer",
+      "website": "https://notion.so/",
+      "summary": "An all-in-one workspace valued at $11 billion, combining docs, projects, meetings, and AI tools. Offers Free, Plus (USD 10), Business (USD 20), and Enterprise (custom) plans with 326 features, 1,900+ embed integrations, and AI capabilities including custom agents and enterprise search. Targets individuals to large enterprises with offices in five countries.",
+      "market": {
+        "headquarters_country": "US",
+        "regions": [
+          "US",
+          "Ireland",
+          "India",
+          "Japan"
+        ],
+        "scope": "global",
+        "source_urls": [
+          "https://builtin.com/company/notion/offices",
+          "https://www.linkedin.com/company/notionhq"
+        ]
+      },
+      "facts": [
+        {
+          "dimension": "pricing",
+          "claim": "Enterprise plan has custom pricing, requires contacting Sales",
+          "source_url": "https://www.notion.com/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Yearly billing saves up to 20%",
+          "source_url": "https://www.notion.com/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Business plan includes 1,500 Standard credits and 500 Select credits per seat/month",
+          "source_url": "https://www.notion.com/pricing"
+        },
+        {
+          "dimension": "features",
+          "claim": "326 features listed on the product features page",
+          "source_url": "https://www.notion.com/product/features"
+        },
+        {
+          "dimension": "features",
+          "claim": "Integrates with Slack, Jira, Zendesk, Salesforce, Ramp, GitHub, Google Drive, and 1,900+ embed sites via Iframely",
+          "source_url": "https://notion.so/"
+        },
+        {
+          "dimension": "features",
+          "claim": "Notion Agent, Custom Agents, Notetaker, Enterprise Search, MCP tools, and Workers (beta) are AI capabilities",
+          "source_url": "https://www.notion.com/pricing"
+        },
+        {
+          "dimension": "features",
+          "claim": "Supports AI model selection and agents from ChatGPT, Claude, and Cursor",
+          "source_url": "https://notion.so/"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Describes itself as 'A shared brain for your team and agents' that turns team knowledge into AI context",
+          "source_url": "https://notion.so/"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Free plan targets individuals for personal projects; Plus targets small teams; Business targets growing businesses; Enterprise targets organizations needing scalability, control, and security",
+          "source_url": "https://www.notion.com/pricing"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Gartner Peer Insights: 4.5 rating from 327 ratings",
+          "source_url": "https://www.gartner.com/reviews/product/notion-1730700624"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Trustpilot: most of 82 reviewers were unhappy, citing frustrating subscription terms and unexpected charges",
+          "source_url": "https://www.trustpilot.com/review/notion.so"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "G2 reviewers value Notion as a central workspace reducing need to switch between apps",
+          "source_url": "https://www.g2.com/products/notion/reviews"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "PCMag notes Notion is complex, a poor fit for individuals wanting traditional notes, and slower than competitors",
+          "source_url": "https://www.pcmag.com/picks/the-best-note-taking-apps"
+        },
+        {
+          "dimension": "market",
+          "claim": "Notion has offices in San Francisco, New York, Dublin, Tokyo, and Hyderabad",
+          "source_url": "https://builtin.com/company/notion/offices"
+        },
+        {
+          "dimension": "market",
+          "claim": "Notion is valued at $11 billion",
+          "source_url": "https://www.dezeen.com/2026/08/26/interior-architects-notion-craftsman-style-office-san-francisco/"
+        }
+      ]
+    },
+    {
+      "name": "Coda",
+      "role": "competitor",
+      "website": "https://coda.io/",
+      "summary": "Recently rebranded to Superhuman Docs, Coda is a collaborative workspace blending docs, spreadsheets, applications, and AI. Used by 50,000+ teams including major tech companies. Differentiates with a Doc Maker-only pricing model where viewers and editors are free, and offers 600+ integrations. Plans range from Free to Enterprise.",
+      "market": {
+        "headquarters_country": "United States",
+        "regions": [
+          "United States"
+        ],
+        "scope": "unknown",
+        "source_urls": [
+          "https://www.linkedin.com/company/superhumandocs"
+        ]
+      },
+      "facts": [
+        {
+          "dimension": "pricing",
+          "claim": "Coda only charges for Doc Makers (people who create docs); viewers, editors, and commenters are free",
+          "source_url": "https://coda.io/product/collaboration-costs-less-with-coda"
+        },
+        {
+          "dimension": "features",
+          "claim": "Coda offers 600+ integrations including Google Calendar, Slack, Figma, and Jira",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "features",
+          "claim": "Coda AI provides chat, assistant for content generation, and AI columns for at-scale data processing",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "features",
+          "claim": "Tables support 9 different view types including calendar, timeline, kanban board, form, and chart",
+          "source_url": "https://coda.io/blog/productivity/build-with-advanced-features-in-coda"
+        },
+        {
+          "dimension": "features",
+          "claim": "Coda offers universal search across docs, pages, table content, and Pack-synced data",
+          "source_url": "https://coda.io/blog/productivity/10-tips-to-maximize-codas-search-and-sharing-features"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Coda describes itself as an all-in-one platform blending docs, spreadsheets, applications, and AI",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Coda has rebranded to Superhuman Docs",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Fast Company quote: \"It's more powerful than Google Docs and more flexible than Airtable or Notion\"",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Used by 50,000+ teams including Qualtrics, Zoom, Figma, and Google",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Solutions offered for Product, Marketing, Sales, Engineering, Design, and HR teams",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Targets Enterprise, Startups, and Small business team sizes",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Offers free tier with 'Get started for free' and 'Contact sales' for enterprise",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Coda offers a Gallery of templates and a Services Partner program",
+          "source_url": "https://coda.io/"
+        },
+        {
+          "dimension": "market",
+          "claim": "Headquarters located at 250 Montgomery St Suite 1000, San Francisco, California",
+          "source_url": "https://www.linkedin.com/company/superhumandocs"
+        }
+      ]
+    },
+    {
+      "name": "Confluence",
+      "role": "competitor",
+      "website": "https://atlassian.com/software/confluence",
+      "summary": "Atlassian's team workspace for knowledge management, offering pages, whiteboards, databases, and AI via Rovo. Scales from 10 free users to 250,000 users per site. Deeply integrated with Jira and the Atlassian ecosystem. Plans range from Free to Enterprise with pricing starting at USD 5.78 per user/month.",
+      "market": {
+        "headquarters_country": "Australia",
+        "regions": [],
+        "scope": "global",
+        "source_urls": [
+          "https://www.atlassian.com/software/confluence/pricing"
+        ]
+      },
+      "facts": [
+        {
+          "dimension": "pricing",
+          "claim": "Free plan supports up to 10 users with 2 GB storage",
+          "source_url": "https://www.atlassian.com/software/confluence/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Standard plan includes 250 GB storage and up to 250,000 users per site",
+          "source_url": "https://www.atlassian.com/software/confluence/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Premium plan includes unlimited storage and 99.9% uptime SLA",
+          "source_url": "https://www.atlassian.com/software/confluence/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Enterprise plan requires annual billing and supports up to 150 sites",
+          "source_url": "https://www.atlassian.com/software/confluence/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Free guest access on Standard+: up to 5 guests per paid user",
+          "source_url": "https://www.atlassian.com/software/confluence/pricing"
+        },
+        {
+          "dimension": "features",
+          "claim": "Integrates with Jira, Jira Service Management, Trello, Figma, Google Docs, and YouTube",
+          "source_url": "https://www.atlassian.com/software/confluence/features"
+        },
+        {
+          "dimension": "features",
+          "claim": "Rovo AI provides search, chat, agents, drafting, summarization, and audio briefings",
+          "source_url": "https://atlassian.com/software/confluence"
+        },
+        {
+          "dimension": "features",
+          "claim": "Rovo MCP Server plugs Confluence into Claude, ChatGPT, or IDEs",
+          "source_url": "https://atlassian.com/software/confluence"
+        },
+        {
+          "dimension": "features",
+          "claim": "Content types include pages, whiteboards, databases, videos, and slides",
+          "source_url": "https://atlassian.com/software/confluence"
+        },
+        {
+          "dimension": "features",
+          "claim": "Presenter Mode turns any page into a full-screen presentation",
+          "source_url": "https://www.atlassian.com/blog/confluence/confluence-features"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Describes itself as an AI workspace for knowledge and collaboration and organization's single source of truth",
+          "source_url": "https://atlassian.com/software/confluence"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "76% of customers using Confluence with Jira ship projects faster",
+          "source_url": "https://www.atlassian.com/software/confluence/features"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Serves teams from startups (10 users free) to enterprises with up to 250,000 users per site",
+          "source_url": "https://www.atlassian.com/software/confluence/pricing"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "G2 reviewers most consistently value Confluence as a central documentation hub",
+          "source_url": "https://www.g2.com/products/confluence/reviews"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Gartner Peer Insights has 1,619 reviews for Confluence",
+          "source_url": "https://www.gartner.com/reviews/product/confluence"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Capterra reviewers describe it as a reliable internal wiki that is slightly confusing for beginners",
+          "source_url": "https://www.capterra.com/p/136446/Confluence/reviews/"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Offers 7-day free trial for new customers on Standard and Premium plans",
+          "source_url": "https://www.atlassian.com/software/confluence/standard"
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "market",
+      "values": {
+        "Notion": {
+          "value": "Headquartered in the US with offices in San Francisco, New York, Dublin, Tokyo, and Hyderabad. Serves global markets.",
+          "status": "sourced",
+          "source_urls": [
+            "https://builtin.com/company/notion/offices",
+            "https://www.linkedin.com/company/notionhq"
+          ]
+        },
+        "Coda": {
+          "value": "Headquartered in San Francisco, United States. Regional scope beyond the US is unconfirmed.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.linkedin.com/company/superhumandocs"
+          ]
+        },
+        "Confluence": {
+          "value": "Headquartered in Australia (Atlassian). Serves global markets with cloud infrastructure supporting up to 250,000 users per site.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.atlassian.com/software/confluence/pricing"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "pricing",
+      "values": {
+        "Notion": {
+          "value": "Free: USD 0.00 (shown as USD 0 per user per month). Plus: USD 10.00 per user/month (shown as USD 10). Business: USD 20.00 per user/month (shown as USD 20). Enterprise: custom pricing. Yearly billing saves up to 20%.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.notion.com/pricing"
+          ]
+        },
+        "Coda": {
+          "value": "Free: USD 0.00 (shown as USD 0 per month). Pro annual: USD 12.00 per user/month (shown as USD 12). Pro monthly: USD 15.00 per user/month (shown as USD 15). Team monthly: USD 40.00 per user/month (shown as USD 40). Only Doc Makers are charged; viewers, editors, and commenters are free.",
+          "status": "sourced",
+          "source_urls": [
+            "https://coda.io/product/collaboration-costs-less-with-coda",
+            "https://www.eesel.ai/blog/coda-pricing"
+          ]
+        },
+        "Confluence": {
+          "value": "Free: USD 0.00 (shown as USD 0 per month) for up to 10 users. Standard: USD 5.78 per user/month (shown as USD 5.78). Premium: USD 11.16 per user/month (shown as USD 11.16) with unlimited storage and 99.9% uptime SLA. Enterprise: annual billing, up to 150 sites.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.atlassian.com/software/confluence/pricing"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "features",
+      "values": {
+        "Notion": {
+          "value": "326 listed features. Integrates with Slack, Jira, Zendesk, Salesforce, GitHub, Google Drive, and 1,900+ embed sites. AI capabilities include Notion Agent, Custom Agents, Notetaker, Enterprise Search, MCP tools, Workers (beta), and multi-model support (ChatGPT, Claude, Cursor).",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.notion.com/product/features",
+            "https://notion.so/",
+            "https://www.notion.com/pricing"
+          ]
+        },
+        "Coda": {
+          "value": "600+ integrations including Google Calendar, Slack, Figma, Jira. AI features include chat, assistant for content generation, and AI columns for at-scale data processing. Tables support 9 view types including calendar, timeline, kanban, form, and chart. Universal search across docs and Pack-synced data.",
+          "status": "sourced",
+          "source_urls": [
+            "https://coda.io/",
+            "https://coda.io/blog/productivity/build-with-advanced-features-in-coda",
+            "https://coda.io/blog/productivity/10-tips-to-maximize-codas-search-and-sharing-features"
+          ]
+        },
+        "Confluence": {
+          "value": "Content types include pages, whiteboards, databases, videos, and slides. Rovo AI provides search, chat, agents, drafting, summarization, and audio briefings. Rovo MCP Server connects to Claude, ChatGPT, or IDEs. Integrates with Jira, Trello, Figma, Google Docs, YouTube. Presenter Mode for full-screen presentations.",
+          "status": "sourced",
+          "source_urls": [
+            "https://atlassian.com/software/confluence",
+            "https://www.atlassian.com/software/confluence/features",
+            "https://www.atlassian.com/blog/confluence/confluence-features"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "positioning",
+      "values": {
+        "Notion": {
+          "value": "Positions as 'A shared brain for your team and agents' that turns team knowledge into AI context.",
+          "status": "sourced",
+          "source_urls": [
+            "https://notion.so/"
+          ]
+        },
+        "Coda": {
+          "value": "Positions as an all-in-one platform blending docs, spreadsheets, applications, and AI. Recently rebranded to Superhuman Docs. Cited by Fast Company as 'more powerful than Google Docs and more flexible than Airtable or Notion.'",
+          "status": "sourced",
+          "source_urls": [
+            "https://coda.io/"
+          ]
+        },
+        "Confluence": {
+          "value": "Positions as an AI workspace for knowledge and collaboration, and an organization's single source of truth. Emphasizes Jira synergy—76% of customers using both ship projects faster.",
+          "status": "sourced",
+          "source_urls": [
+            "https://atlassian.com/software/confluence",
+            "https://www.atlassian.com/software/confluence/features"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "target_customers",
+      "values": {
+        "Notion": {
+          "value": "Free plan for individuals; Plus for small teams; Business for growing businesses; Enterprise for organizations needing scalability, control, and security.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.notion.com/pricing"
+          ]
+        },
+        "Coda": {
+          "value": "Serves 50,000+ teams including Qualtrics, Zoom, Figma, and Google. Solutions for Product, Marketing, Sales, Engineering, Design, and HR. Targets Enterprise, Startups, and Small businesses.",
+          "status": "sourced",
+          "source_urls": [
+            "https://coda.io/"
+          ]
+        },
+        "Confluence": {
+          "value": "Serves teams from startups (10 free users) to enterprises with up to 250,000 users per site. Free guest access on Standard+ plans (up to 5 guests per paid user).",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.atlassian.com/software/confluence/pricing"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "go_to_market",
+      "values": {
+        "Notion": {
+          "value": "Not found in sources",
+          "status": "unavailable",
+          "source_urls": []
+        },
+        "Coda": {
+          "value": "Free tier with 'Get started for free' and 'Contact sales' for enterprise. Offers a Gallery of templates and a Services Partner program.",
+          "status": "sourced",
+          "source_urls": [
+            "https://coda.io/"
+          ]
+        },
+        "Confluence": {
+          "value": "7-day free trial for new customers on Standard and Premium plans. Free tier for up to 10 users.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.atlassian.com/software/confluence/standard",
+            "https://www.atlassian.com/software/confluence/pricing"
+          ]
+        }
+      }
+    }
+  ],
+  "differentiators": [
+    {
+      "company": "Notion",
+      "point": "Extensive AI agent ecosystem including Custom Agents, Notetaker, Enterprise Search, MCP tools, Workers (beta), and multi-model support across ChatGPT, Claude, and Cursor—the broadest AI capability set among the three.",
+      "source_urls": [
+        "https://www.notion.com/pricing",
+        "https://notion.so/"
+      ]
+    },
+    {
+      "company": "Notion",
+      "point": "326 listed product features and 1,900+ embed integrations via Iframely, offering the widest documented feature breadth.",
+      "source_urls": [
+        "https://www.notion.com/product/features",
+        "https://notion.so/"
+      ]
+    },
+    {
+      "company": "Coda",
+      "point": "Doc Maker-only pricing model where viewers, editors, and commenters are free, potentially reducing total cost for large teams with few content creators.",
+      "source_urls": [
+        "https://coda.io/product/collaboration-costs-less-with-coda"
+      ]
+    },
+    {
+      "company": "Coda",
+      "point": "Advanced table capabilities with 9 different view types and AI columns for at-scale data processing, emphasizing structured data flexibility.",
+      "source_urls": [
+        "https://coda.io/blog/productivity/build-with-advanced-features-in-coda",
+        "https://coda.io/"
+      ]
+    },
+    {
+      "company": "Confluence",
+      "point": "Deep integration with Jira and the broader Atlassian ecosystem, with 76% of joint customers reporting faster project delivery.",
+      "source_urls": [
+        "https://www.atlassian.com/software/confluence/features"
+      ]
+    },
+    {
+      "company": "Confluence",
+      "point": "Lowest per-user entry price among paid plans at USD 5.78 per user/month, with the ability to scale to 250,000 users per site.",
+      "source_urls": [
+        "https://www.atlassian.com/software/confluence/pricing"
+      ]
+    }
+  ],
+  "strengths_weaknesses": [
+    {
+      "company": "Notion",
+      "strengths": [
+        "Broadest AI capabilities with custom agents, multi-model support, and enterprise search",
+        "Largest documented feature set (326 features) and integration ecosystem (1,900+ embeds)",
+        "Strong valuation ($11 billion) and global office presence across 5 countries",
+        "Valued by G2 reviewers as a central workspace reducing app-switching"
+      ],
+      "weaknesses": [
+        "Perceived as complex and a poor fit for users wanting simple note-taking per PCMag",
+        "Reported as slower than competitors in reviews",
+        "Trustpilot reviews cite frustrating subscription terms and unexpected charges",
+        "No documented go-to-market strategy found in sources"
+      ]
+    },
+    {
+      "company": "Coda",
+      "strengths": [
+        "Cost-effective Doc Maker-only pricing reduces total spend for view-heavy teams",
+        "600+ integrations and advanced table functionality with 9 view types",
+        "AI columns enable at-scale data processing, a unique structured-data AI feature",
+        "Strong customer base including major tech companies (Zoom, Figma, Google)"
+      ],
+      "weaknesses": [
+        "Regional scope beyond the US is unconfirmed, limiting known global reach",
+        "No third-party review data found (G2, Gartner, Trustpilot)",
+        "Rebrand to Superhuman Docs creates potential brand confusion",
+        "Enterprise pricing details are unclear (listed as USD 0)"
+      ]
+    },
+    {
+      "company": "Confluence",
+      "strengths": [
+        "Lowest paid entry price at USD 5.78/user/month with generous storage (250 GB on Standard)",
+        "Deep Jira integration provides strong value for software development teams",
+        "Massive scale support up to 250,000 users per site",
+        "Largest review volume on Gartner (1,619 reviews) indicating strong market presence"
+      ],
+      "weaknesses": [
+        "Described as slightly confusing for beginners by Capterra reviewers",
+        "Primarily positioned for documentation/wiki use, narrower than all-in-one competitors",
+        "7-day trial is shorter than typical SaaS trial periods",
+        "Rovo AI capabilities appear to be catching up rather than leading"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "text": "Notion's AI agent ecosystem (Custom Agents, Workers, MCP tools) is more extensive than both competitors. Leaning into AI-native workflows as a primary selling point could widen the competitive gap, especially against Confluence's newer Rovo AI.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.notion.com/pricing",
+        "https://notion.so/",
+        "https://atlassian.com/software/confluence"
+      ]
+    },
+    {
+      "text": "Confluence's Standard plan at USD 5.78/user/month significantly undercuts Notion's Plus at USD 10.00. Notion could introduce a lighter-weight tier between Free and Plus to capture price-sensitive small teams currently drawn to Confluence.",
+      "basis": "interpretation",
+      "source_urls": []
+    },
+    {
+      "text": "Coda's Doc Maker-only pricing is attractive for teams with many viewers. Notion could explore a similar viewer-free or tiered pricing model to compete for large organizations where most users consume rather than create content.",
+      "basis": "interpretation",
+      "source_urls": []
+    },
+    {
+      "text": "Confluence's strength is tightly coupled with Jira. Teams not using Jira or the Atlassian stack may find Confluence less compelling, creating an opportunity for Notion to target non-Atlassian engineering and product teams.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.atlassian.com/software/confluence/features"
+      ]
+    }
+  ],
+  "threats": [
+    {
+      "text": "Confluence's significantly lower pricing (Standard at USD 5.78 vs Notion Plus at USD 10.00) and massive scalability (250,000 users/site) make it a strong competitor for cost-conscious and large enterprises.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.atlassian.com/software/confluence/pricing"
+      ]
+    },
+    {
+      "text": "Coda's rebrand to Superhuman Docs and its direct positioning claim of being 'more powerful than Google Docs and more flexible than Airtable or Notion' signals aggressive competitive intent aimed at Notion's core market.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://coda.io/"
+      ]
+    },
+    {
+      "text": "Confluence's Rovo AI now includes MCP Server integration with Claude, ChatGPT, and IDEs, narrowing what was a Notion AI advantage. Atlassian's large installed base could accelerate Rovo adoption.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://atlassian.com/software/confluence"
+      ]
+    },
+    {
+      "text": "Negative Trustpilot sentiment about Notion's subscription terms and unexpected charges could erode trust, particularly among individual users and small teams comparing free and low-cost options.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.trustpilot.com/review/notion.so"
+      ]
+    },
+    {
+      "text": "PCMag's characterization of Notion as complex and slower than competitors could deter users seeking simpler tools, pushing them toward Confluence for documentation or Coda for structured data.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.pcmag.com/picks/the-best-note-taking-apps"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Introduce a lower-cost tier or adjust Plus pricing to close the gap with Confluence's USD 5.78/user/month Standard plan",
+      "rationale": "Confluence undercuts Notion's first paid tier by over 40%. Price-sensitive small teams—a key growth segment—may choose Confluence or Coda's free viewer model instead. A lighter tier around USD 7–8 could retain these users while preserving Business/Enterprise margins.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 2,
+      "action": "Accelerate and market AI agent capabilities as a primary differentiator, particularly Custom Agents, Workers, and multi-model support",
+      "rationale": "Notion has the most extensive documented AI feature set among the three competitors, but Confluence's Rovo AI with MCP Server is closing the gap. Making AI agents the central value proposition—rather than a feature add-on—strengthens Notion's positioning before competitors catch up.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 3,
+      "action": "Address complexity and performance concerns highlighted in third-party reviews",
+      "rationale": "PCMag specifically calls out Notion as complex and slower than competitors. Trustpilot reviews cite frustrating subscription experiences. These perceptions directly undermine Notion's ability to win users evaluating alternatives. Targeted UX simplification and performance optimization would reduce churn risk.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 4,
+      "action": "Explore viewer-free or consumption-based pricing to counter Coda's Doc Maker-only model",
+      "rationale": "Coda charges only content creators, making it significantly cheaper for teams where most users read rather than write. As Notion targets larger organizations, the per-seat cost for read-only users becomes a competitive disadvantage. A free or discounted viewer tier could improve enterprise deal competitiveness.",
+      "basis": "interpretation"
+    },
+    {
+      "priority": 5,
+      "action": "Develop and publicize a formal go-to-market strategy including partner programs, trial extensions, and template marketplaces",
+      "rationale": "Both Coda (Services Partner program, template Gallery) and Confluence (7-day trials, free tier for 10 users) have documented GTM approaches. No equivalent Notion GTM strategy was found in sources, representing either a gap or a documentation issue that should be addressed.",
+      "basis": "interpretation"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://notion.so/",
+      "kind": "page",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.notion.com/pricing",
+      "kind": "page",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.notion.com/product/features",
+      "kind": "page",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.fastcompany.com/91599202/notion-designed-its-new-hq-as-an-ode-to-classic-design",
+      "kind": "page",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://www.trustpilot.com/review/notion.so",
+      "kind": "page",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://coda.io/",
+      "kind": "page",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://coda.io/product/collaboration-costs-less-with-coda",
+      "kind": "page",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://coda.io/product",
+      "kind": "page",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://coda.io/blog/productivity/build-with-advanced-features-in-coda",
+      "kind": "page",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://coda.io/blog/productivity/10-tips-to-maximize-codas-search-and-sharing-features",
+      "kind": "page",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://atlassian.com/software/confluence",
+      "kind": "page",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.atlassian.com/software/confluence/pricing",
+      "kind": "page",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.atlassian.com/software/confluence/features",
+      "kind": "page",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.atlassian.com/software/confluence/standard",
+      "kind": "page",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.atlassian.com/blog/confluence/confluence-features",
+      "kind": "page",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.g2.com/products/notion/reviews",
+      "kind": "search_result",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.gartner.com/reviews/product/notion-1730700624",
+      "kind": "search_result",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.pcmag.com/picks/the-best-note-taking-apps",
+      "kind": "search_result",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.linkedin.com/company/notionhq",
+      "kind": "search_result",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://builtin.com/company/notion/offices",
+      "kind": "search_result",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.dezeen.com/2026/08/26/interior-architects-notion-craftsman-style-office-san-francisco/",
+      "kind": "search_result",
+      "company": "Notion",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.zite.com/blog/coda-pricing",
+      "kind": "search_result",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.eesel.ai/blog/coda-pricing",
+      "kind": "search_result",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.linkedin.com/company/superhumandocs",
+      "kind": "search_result",
+      "company": "Coda",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.capterra.com/p/136446/Confluence/reviews/",
+      "kind": "search_result",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.g2.com/products/confluence/reviews",
+      "kind": "search_result",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.gartner.com/reviews/product/confluence",
+      "kind": "search_result",
+      "company": "Confluence",
+      "fetched_at": "2026-12-18T10:49:15.591Z",
+      "ok": true,
+      "status": null
+    }
+  ],
+  "limitations": [
+    "No go-to-market data was found for Notion, making it impossible to compare GTM strategies across all three companies.",
+    "Coda's Enterprise pricing is listed as USD 0, which likely indicates custom/contact-sales pricing rather than a free tier, but this could not be confirmed from the sources.",
+    "No third-party review data (G2, Gartner, Trustpilot, Capterra) was found for Coda, limiting quality-of-service comparisons.",
+    "Coda's geographic scope beyond the US is unconfirmed, making it unclear how directly it competes with Notion globally.",
+    "Confluence's Enterprise plan pricing is not disclosed in sources, preventing a full Enterprise-tier comparison.",
+    "Feature counts are not directly comparable: Notion lists 326 features on a product page while Coda and Confluence do not provide equivalent counts.",
+    "Notion's exact AI credit pricing and overage costs were not found, limiting detailed AI cost comparisons.",
+    "2 of 15 pages could not be fetched or had no readable text."
+  ],
+  "meta": {
+    "model": "claude-opus-4-6",
+    "generated_at": "2026-12-18T10:50:26.422Z",
+    "started_at": "2026-12-18T10:49:06.114Z",
+    "priorities": [
+      "pricing",
+      "features"
+    ],
+    "dimensions": [
+      "pricing",
+      "features",
+      "positioning",
+      "target_customers",
+      "go_to_market"
+    ],
+    "base_currency": "USD",
+    "usage": {
+      "input_tokens": 38501,
+      "output_tokens": 7669
+    }
+  },
+  "market_perspective": "All three companies are headquartered in the US (Notion and Coda in San Francisco) or Australia (Atlassian/Confluence), and all serve English-speaking markets as a baseline. Notion has the broadest confirmed global presence with offices in the US, Ireland, Japan, and India, while Coda's regional reach beyond the US is unconfirmed and Confluence operates globally through Atlassian's cloud infrastructure. Since all prices are listed in USD, direct price comparisons are straightforward. The main competitive overlap is strongest in the US market, where all three actively operate; outside the US, Notion and Confluence are more likely to encounter each other than Coda.",
+  "pricing": {
+    "base_currency": "USD",
+    "base_currency_reason": "Notion lists its prices in USD",
+    "rates": {
+      "as_of": "2025 average (approximate)",
+      "per_one_unit_in_base": {},
+      "note": "Fixed reference rates, not live market rates."
+    },
+    "plans": [
+      {
+        "company": "Notion",
+        "plan": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 0,
+        "monthly_in_base": 0,
+        "source_url": "https://www.notion.com/pricing"
+      },
+      {
+        "company": "Notion",
+        "plan": "Plus",
+        "amount": 10,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 10,
+        "monthly_in_base": 10,
+        "source_url": "https://www.notion.com/pricing"
+      },
+      {
+        "company": "Notion",
+        "plan": "Business",
+        "amount": 20,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 20,
+        "monthly_in_base": 20,
+        "source_url": "https://www.notion.com/pricing"
+      },
+      {
+        "company": "Coda",
+        "plan": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "flat",
+        "amount_in_base": 0,
+        "monthly_in_base": 0,
+        "source_url": "https://www.zite.com/blog/coda-pricing"
+      },
+      {
+        "company": "Coda",
+        "plan": "Pro (annual)",
+        "amount": 12,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 12,
+        "monthly_in_base": 12,
+        "source_url": "https://coda.io/product/collaboration-costs-less-with-coda"
+      },
+      {
+        "company": "Coda",
+        "plan": "Pro (monthly)",
+        "amount": 15,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 15,
+        "monthly_in_base": 15,
+        "source_url": "https://www.eesel.ai/blog/coda-pricing"
+      },
+      {
+        "company": "Coda",
+        "plan": "Team (monthly)",
+        "amount": 40,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 40,
+        "monthly_in_base": 40,
+        "source_url": "https://www.eesel.ai/blog/coda-pricing"
+      },
+      {
+        "company": "Coda",
+        "plan": "Enterprise",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "flat",
+        "amount_in_base": 0,
+        "monthly_in_base": 0,
+        "source_url": "https://www.eesel.ai/blog/coda-pricing"
+      },
+      {
+        "company": "Confluence",
+        "plan": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "flat",
+        "amount_in_base": 0,
+        "monthly_in_base": 0,
+        "source_url": "https://www.atlassian.com/software/confluence/pricing"
+      },
+      {
+        "company": "Confluence",
+        "plan": "Standard",
+        "amount": 5.78,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 5.78,
+        "monthly_in_base": 5.78,
+        "source_url": "https://www.atlassian.com/software/confluence/pricing"
+      },
+      {
+        "company": "Confluence",
+        "plan": "Premium",
+        "amount": 11.16,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 11.16,
+        "monthly_in_base": 11.16,
+        "source_url": "https://www.atlassian.com/software/confluence/pricing"
+      }
+    ],
+    "unconverted_currencies": []
+  }
+}

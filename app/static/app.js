@@ -261,7 +261,8 @@ function renderJobForm() {
   const form = $("#job-form");
   const connected = state.gmail && state.gmail.status === "active";
   $("#autosend-hint").hidden = connected || !form.send_on_complete.checked;
-  form.recipient_email.placeholder = connected ? `To (default: ${state.gmail.sender_email})` : "To";
+  form.recipient_email.placeholder = connected ? `To (not ${state.gmail.sender_email})` : "To";
+  form.recipient_email.required = form.send_on_complete.checked;
 }
 
 async function onJobSubmit(e) {

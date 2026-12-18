@@ -100,6 +100,8 @@ class JobCreate(BaseModel):
         names = [self.company.name.lower(), *(c.name.lower() for c in self.competitors)]
         if len(set(names)) != len(names):
             raise ValueError("company and competitor names must be different")
+        if self.send_on_complete and not self.recipient_email:
+            raise ValueError("send_on_complete needs recipient_email: the address the report is sent to")
         self.priorities = list(dict.fromkeys(self.priorities))
         return self
 

@@ -1,0 +1,1091 @@
+{
+  "executive_summary": "Pipedrive competes directly with HubSpot CRM and Zoho CRM in the global SMB sales CRM market. On pricing, Pipedrive's entry tier starts at USD 14.00 per user per month, matching Zoho CRM's Standard plan, but both HubSpot and Zoho offer free tiers that Pipedrive lacks. Zoho CRM undercuts Pipedrive at nearly every paid tier, while HubSpot's paid plans are priced slightly above Pipedrive's equivalents. On features, Pipedrive offers 500+ integrations and included AI meeting intelligence (Nova), but trails HubSpot's 2,000+ integrations and Zoho's broader AI agent capabilities and HIPAA compliance. Pipedrive's core strength remains its visual, sales-focused pipeline designed for SMB sales teams, though the absence of a free plan and narrower feature breadth compared to both competitors represent notable gaps.",
+  "profiles": [
+    {
+      "name": "Pipedrive",
+      "role": "customer",
+      "website": "https://www.pipedrive.com/",
+      "summary": "Pipedrive is an Estonia-founded, US-headquartered sales CRM serving 100,000+ companies in 179 countries. It focuses on SMB sales teams with a visual kanban pipeline, workflow automations, AI email writing, Nova meeting intelligence, and 500+ integrations. Plans range from USD 14 to USD 69 per user per month (annual billing) with no free tier. Backed by Vista Equity Partners.",
+      "market": {
+        "headquarters_country": "United States",
+        "regions": [
+          "North America",
+          "Europe",
+          "Global"
+        ],
+        "scope": "global",
+        "source_urls": [
+          "https://www.pipedrive.com/en/about",
+          "https://www.pipedrive.com/"
+        ]
+      },
+      "facts": [
+        {
+          "dimension": "pricing",
+          "claim": "All plans are billed annually (prices shown are per seat/month billed annually); annual billing saves up to 26%",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "14-day free trial, no credit card required; no free plan offered",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Add-ons available: LeadBooster from $32.50, Projects from $16, Campaigns from $13.33, Web Visitors from $41, Smart Docs from $32.50",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "VAT is excluded from listed prices; VAT billed to EU customers unless valid VAT number provided",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "market",
+          "claim": "Trusted by 100,000+ companies in 179 countries",
+          "source_url": "https://www.pipedrive.com/"
+        },
+        {
+          "dimension": "market",
+          "claim": "Offices in New York, Florida, Tallinn, Tartu, London, Lisbon, Berlin, Prague, Dublin, and Riga",
+          "source_url": "https://www.pipedrive.com/en/about"
+        },
+        {
+          "dimension": "market",
+          "claim": "Website available in 24 languages including English, German, Spanish, French, Japanese, Korean, Chinese, Portuguese, and others",
+          "source_url": "https://www.pipedrive.com/"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Describes itself as 'the easy and effective CRM for small and medium-sized companies' built by salespeople for salespeople",
+          "source_url": "https://www.pipedrive.com/en/about"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Backed by global investment firm Vista Equity Partners; considered a unicorn",
+          "source_url": "https://www.pipedrive.com/en/about"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Targets small and medium-sized businesses (SMBs) and their sales teams",
+          "source_url": "https://www.pipedrive.com/en/about"
+        },
+        {
+          "dimension": "features",
+          "claim": "500+ marketplace integrations including Zapier, Zoom, Google, Slack, Quickbooks, Asana, Kixie, Lemlist, PandaDoc",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "features",
+          "claim": "Nova meeting intelligence (pre-call briefs, call transcription, auto CRM updates) included in all plans at no extra cost",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "features",
+          "claim": "Key capabilities include visual kanban pipeline, workflow automations, AI email writer, e-signatures, lead scoring, email marketing campaigns, project management, and mobile apps (Android/iOS)",
+          "source_url": "https://www.pipedrive.com/en/products"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Review ratings: G2 4.3/5, GetApp 4.5/5, Capterra 4.5/5, Software Advice 4.5/5",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "TechRadar notes Pipedrive stands out with visual interface and strong feature-set but falters slightly on customer support",
+          "source_url": "https://www.pipedrive.com/en/pricing"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Self-serve model with 14-day free trial; no credit card required to start",
+          "source_url": "https://www.pipedrive.com/"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Team of 850+ people across eight countries",
+          "source_url": "https://www.pipedrive.com/en/about"
+        }
+      ]
+    },
+    {
+      "name": "HubSpot CRM",
+      "role": "competitor",
+      "website": "https://www.hubspot.com/products/crm",
+      "summary": "HubSpot CRM is a US-headquartered customer platform serving 306,000+ customers in 135+ countries. It offers a permanent free CRM tier with contact management, deal pipelines, AI assistant (Breeze), and 2,000+ integrations. Paid plans range from USD 20 to USD 75 per user per month, targeting startups through 2,000+ employee enterprises.",
+      "market": {
+        "headquarters_country": "United States",
+        "regions": [
+          "Americas",
+          "Europe",
+          "Middle East",
+          "Africa",
+          "Asia Pacific",
+          "Japan"
+        ],
+        "scope": "global",
+        "source_urls": [
+          "https://www.hubspot.com/company/contact",
+          "https://www.hubspot.com/products/crm"
+        ]
+      },
+      "facts": [
+        {
+          "dimension": "market",
+          "claim": "Trusted by over 306,000 customers in more than 135 countries",
+          "source_url": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "dimension": "market",
+          "claim": "Global headquarters in Cambridge, MA; European HQ in Dublin; Asia Pacific and Japan HQ in Sydney; Latin American HQ in Bogotá; offices in Tokyo, Berlin, Paris, London, Singapore, Ghent, Toronto, San Francisco, Madrid, Amsterdam, Bengaluru",
+          "source_url": "https://www.hubspot.com/company/contact"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Starter plan discounted to $10/month per seat for new customers for a limited time (regular $20/month)",
+          "source_url": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Free plan requires no credit card and has no expiration date",
+          "source_url": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "dimension": "features",
+          "claim": "Over 2,000 app integrations available in the HubSpot Marketplace",
+          "source_url": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "dimension": "features",
+          "claim": "Free CRM includes contact management, deal pipelines, reporting dashboard, AI assistant (Breeze), email tracking, chatbot builder, shared inbox, and mobile app for iOS and Android",
+          "source_url": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "HubSpot describes itself as a customer platform with marketing, sales, customer service, data management, and content management for one-person businesses to 2,000+ employee enterprises",
+          "source_url": "https://www.hubspot.com/products"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Targets startups and small businesses with its free CRM, scaling up to enterprise",
+          "source_url": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Weighted average score of 4.37/5 from 19,472 reviews across platforms",
+          "source_url": "https://tldv.io/blog/hubspot-review/"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Trustpilot: 158 reviews, most reviewers let down; frequent complaints about poor customer service",
+          "source_url": "https://www.trustpilot.com/review/hubspot.com"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "TechRadar describes HubSpot CRM as user-friendly and feature-rich, offering exceptional value for small to medium-sized businesses",
+          "source_url": "https://www.techradar.com/reviews/hubspot-crm-review"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Forbes lists HubSpot CRM among best marketing CRMs due to AI features",
+          "source_url": "https://www.forbes.com/advisor/business/software/hubspot-crm-review/"
+        }
+      ]
+    },
+    {
+      "name": "Zoho CRM",
+      "role": "competitor",
+      "website": "https://www.zoho.com/crm/",
+      "summary": "Zoho CRM is an India-headquartered AI-powered sales CRM trusted by 350,000+ businesses worldwide. It offers a free edition for up to 3 users and paid plans from USD 14 to USD 52 per user per month. Key differentiators include AI agents (Zia), HIPAA compliance from Standard plan, Canvas design studio, CPQ, 1,000+ integrations, and a Gartner Magic Quadrant Challenger designation.",
+      "market": {
+        "headquarters_country": "India",
+        "regions": [
+          "India",
+          "United States",
+          "Saudi Arabia",
+          "Canada",
+          "Turkey"
+        ],
+        "scope": "global",
+        "source_urls": [
+          "https://www.zoho.com/aboutus.html",
+          "https://www.zoho.com/crm/zohocrm-pricing.html",
+          "https://simple.wikipedia.org/wiki/Zoho_Corporation"
+        ]
+      },
+      "facts": [
+        {
+          "dimension": "market",
+          "claim": "Zoho is trusted by 350K+ businesses worldwide",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "market",
+          "claim": "Zoho's global headquarters is in Chennai, Tamil Nadu, India with a US headquarters in Austin, Texas",
+          "source_url": "https://simple.wikipedia.org/wiki/Zoho_Corporation"
+        },
+        {
+          "dimension": "market",
+          "claim": "Pricing available in 15 currencies: USD, INR, EUR, GBP, JPY, SGD, AUD, AED, SAR, MXN, ZAR, NGN, KES, EGP, CAD",
+          "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Free edition supports up to 3 users forever",
+          "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Annual billing saves up to 34% compared to monthly",
+          "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+        },
+        {
+          "dimension": "pricing",
+          "claim": "Pay-as-you-go with no binding contracts; upgrade or downgrade at will",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "features",
+          "claim": "Integrates with over 1,000+ applications via Zoho Marketplace",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "features",
+          "claim": "Key features include AI agents (Zia), sales force automation, CPQ, journey orchestration, Canvas design studio, Blueprint process management, predictive AI & BI, and developer sandbox",
+          "source_url": "https://www.zoho.com/crm/features.html"
+        },
+        {
+          "dimension": "features",
+          "claim": "Integrations include Gmail, Outlook, Slack, Zoom, Microsoft Teams, Google Ads, and QuickBooks",
+          "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+        },
+        {
+          "dimension": "features",
+          "claim": "HIPAA compliance available from Standard plan",
+          "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Named a Challenger in the 2026 Gartner Magic Quadrant for CRM Sales Platforms",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "positioning",
+          "claim": "Describes itself as an 'agentic CRM platform' with AI at its core",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Serves businesses of all sizes and industries; free tier targets home businesses, Bigin targets small businesses and freelancers",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "target_customers",
+          "claim": "Team user licenses designed for non-sales users like marketing, support, legal, and finance",
+          "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Offers 15-day free trial with no credit card required",
+          "source_url": "https://www.zoho.com/crm/features.html"
+        },
+        {
+          "dimension": "go_to_market",
+          "claim": "Offers Jumpstart onboarding service and Zwitch migration program",
+          "source_url": "https://www.zoho.com/crm/"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Gartner Peer Insights has 1,420 reviews for Zoho CRM",
+          "source_url": "https://www.gartner.com/reviews/product/zoho-crm"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Forbes Advisor describes Zoho CRM as an excellent entry-level CRM that scales with small business growth",
+          "source_url": "https://www.forbes.com/advisor/business/software/zoho-crm-review/"
+        },
+        {
+          "dimension": "reviews",
+          "claim": "Customers report 27% increased productivity, 50% faster implementation, and 71% saved on licensing fees",
+          "source_url": "https://www.zoho.com/crm/"
+        }
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "market",
+      "values": {
+        "Pipedrive": {
+          "value": "Headquartered in the United States (New York) with offices across North America and Europe. Serves 100,000+ companies in 179 countries globally. Website available in 24 languages.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.pipedrive.com/en/about",
+            "https://www.pipedrive.com/"
+          ]
+        },
+        "HubSpot CRM": {
+          "value": "Headquartered in the United States (Cambridge, MA) with regional HQs in Dublin, Sydney, and Bogotá. Serves 306,000+ customers in 135+ countries across Americas, Europe, Middle East, Africa, Asia Pacific, and Japan.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.hubspot.com/company/contact",
+            "https://www.hubspot.com/products/crm"
+          ]
+        },
+        "Zoho CRM": {
+          "value": "Headquartered in India (Chennai) with US headquarters in Austin, Texas. Trusted by 350,000+ businesses worldwide. Pricing available in 15 currencies including USD, INR, EUR, GBP, JPY, and regional currencies.",
+          "status": "sourced",
+          "source_urls": [
+            "https://simple.wikipedia.org/wiki/Zoho_Corporation",
+            "https://www.zoho.com/crm/",
+            "https://www.zoho.com/crm/zohocrm-pricing.html"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "pricing",
+      "values": {
+        "Pipedrive": {
+          "value": "No free plan. 14-day free trial. Four paid tiers billed annually: Lite at USD 14.00 per user per month (shown as USD 14), Growth at USD 24.00 per user per month (shown as USD 24), Premium at USD 49.00 per user per month (shown as USD 49), Ultimate at USD 69.00 per user per month (shown as USD 69). Optional add-ons from $13.33 to $41/month. VAT excluded.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.pipedrive.com/en/pricing"
+          ]
+        },
+        "HubSpot CRM": {
+          "value": "Free plan with no expiration and no credit card required. Paid tiers: Starter at USD 20.00 per user per month (shown as USD 20), currently discounted to USD 10/month for new customers; Professional at USD 50.00 per user per month (shown as USD 50); Enterprise at USD 75.00 per user per month (shown as USD 75).",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.hubspot.com/products/crm"
+          ]
+        },
+        "Zoho CRM": {
+          "value": "Free edition for up to 3 users forever. Five paid tiers billed annually: Standard at USD 14.00 per user per month (shown as USD 14), Professional at USD 23.00 per user per month (shown as USD 23), Enterprise at USD 40.00 per user per month (shown as USD 40), Ultimate at USD 52.00 per user per month (shown as USD 52), CRM Plus at USD 57.00 per user per month (shown as USD 57). Annual billing saves up to 34%. No binding contracts.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.zoho.com/crm/zohocrm-pricing.html",
+            "https://www.capterra.com/p/155928/Zoho-CRM/pricing/",
+            "https://www.codestringers.com/articles/zoho-crm-pricing",
+            "https://www.bickertmanagement.com/blogs/post/zoho-crm-pricing-2026-which-edition-do-you-actually-need",
+            "https://www.zoho.com/crm/crm-pricing-calculator.html"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "features",
+      "values": {
+        "Pipedrive": {
+          "value": "Visual kanban pipeline, workflow automations, AI email writer, e-signatures, lead scoring, email marketing campaigns, project management, mobile apps (iOS/Android). Nova meeting intelligence (pre-call briefs, call transcription, auto CRM updates) included in all plans. 500+ marketplace integrations including Zapier, Zoom, Google, Slack, QuickBooks.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.pipedrive.com/en/pricing",
+            "https://www.pipedrive.com/en/products"
+          ]
+        },
+        "HubSpot CRM": {
+          "value": "Free tier includes contact management, deal pipelines, reporting dashboard, AI assistant (Breeze), email tracking, chatbot builder, shared inbox, and mobile app. Full customer platform spanning marketing, sales, service, data management, and content management. 2,000+ app integrations.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.hubspot.com/products/crm",
+            "https://www.hubspot.com/products"
+          ]
+        },
+        "Zoho CRM": {
+          "value": "AI agents (Zia), sales force automation, CPQ, journey orchestration, Canvas design studio, Blueprint process management, predictive AI & BI, developer sandbox. HIPAA compliance from Standard plan. 1,000+ integrations via Zoho Marketplace including Gmail, Outlook, Slack, Zoom, Microsoft Teams, Google Ads, QuickBooks. Team user licenses for non-sales roles.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.zoho.com/crm/features.html",
+            "https://www.zoho.com/crm/",
+            "https://www.zoho.com/crm/zohocrm-pricing.html"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "positioning",
+      "values": {
+        "Pipedrive": {
+          "value": "Positions as 'the easy and effective CRM for small and medium-sized companies' built by salespeople for salespeople. Backed by Vista Equity Partners and considered a unicorn.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.pipedrive.com/en/about"
+          ]
+        },
+        "HubSpot CRM": {
+          "value": "Positions as a full customer platform for businesses from one-person operations to 2,000+ employee enterprises, covering marketing, sales, service, data, and content management. Described by TechRadar as user-friendly and feature-rich with exceptional value for SMBs.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.hubspot.com/products",
+            "https://www.techradar.com/reviews/hubspot-crm-review"
+          ]
+        },
+        "Zoho CRM": {
+          "value": "Positions as an 'agentic CRM platform' with AI at its core. Named a Challenger in the 2026 Gartner Magic Quadrant for CRM Sales Platforms.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.zoho.com/crm/"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "target_customers",
+      "values": {
+        "Pipedrive": {
+          "value": "Targets small and medium-sized businesses (SMBs) and their sales teams.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.pipedrive.com/en/about"
+          ]
+        },
+        "HubSpot CRM": {
+          "value": "Targets startups and small businesses with its free CRM, scaling up to enterprise organizations with 2,000+ employees.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.hubspot.com/products/crm"
+          ]
+        },
+        "Zoho CRM": {
+          "value": "Serves businesses of all sizes and industries. Free tier targets home businesses; Bigin targets small businesses and freelancers. Team user licenses for non-sales departments like marketing, support, legal, and finance.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.zoho.com/crm/",
+            "https://www.zoho.com/crm/zohocrm-pricing.html"
+          ]
+        }
+      }
+    },
+    {
+      "dimension": "go_to_market",
+      "values": {
+        "Pipedrive": {
+          "value": "Self-serve model with 14-day free trial, no credit card required. Team of 850+ people across eight countries.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.pipedrive.com/",
+            "https://www.pipedrive.com/en/about"
+          ]
+        },
+        "HubSpot CRM": {
+          "value": "Not found in sources",
+          "status": "unavailable",
+          "source_urls": []
+        },
+        "Zoho CRM": {
+          "value": "15-day free trial with no credit card required. Offers Jumpstart onboarding service and Zwitch migration program to ease switching from other CRMs.",
+          "status": "sourced",
+          "source_urls": [
+            "https://www.zoho.com/crm/features.html",
+            "https://www.zoho.com/crm/"
+          ]
+        }
+      }
+    }
+  ],
+  "differentiators": [
+    {
+      "company": "Pipedrive",
+      "point": "Nova meeting intelligence (pre-call briefs, call transcription, automatic CRM updates) is included at no extra cost across all plans, providing built-in sales call support without add-on fees.",
+      "source_urls": [
+        "https://www.pipedrive.com/en/pricing"
+      ]
+    },
+    {
+      "company": "Pipedrive",
+      "point": "Purpose-built by salespeople for salespeople with a visual kanban pipeline as the core interface, maintaining a narrow sales-first focus rather than broad platform ambitions.",
+      "source_urls": [
+        "https://www.pipedrive.com/en/about",
+        "https://www.pipedrive.com/en/products"
+      ]
+    },
+    {
+      "company": "HubSpot CRM",
+      "point": "Offers a permanent free CRM tier with no expiration, including AI assistant (Breeze), email tracking, chatbot builder, and 2,000+ integrations — the broadest free offering among the three.",
+      "source_urls": [
+        "https://www.hubspot.com/products/crm"
+      ]
+    },
+    {
+      "company": "HubSpot CRM",
+      "point": "Operates as a full customer platform spanning marketing, sales, service, data management, and content management, offering broader cross-functional coverage than either competitor.",
+      "source_urls": [
+        "https://www.hubspot.com/products"
+      ]
+    },
+    {
+      "company": "Zoho CRM",
+      "point": "Offers HIPAA compliance starting from the Standard plan at USD 14.00 per user per month, enabling healthcare and regulated industry customers at the lowest tier.",
+      "source_urls": [
+        "https://www.zoho.com/crm/zohocrm-pricing.html"
+      ]
+    },
+    {
+      "company": "Zoho CRM",
+      "point": "Provides Canvas design studio for custom UI design, Blueprint process management, CPQ, and developer sandbox — advanced customization and configuration tools not matched by Pipedrive.",
+      "source_urls": [
+        "https://www.zoho.com/crm/features.html"
+      ]
+    },
+    {
+      "company": "Zoho CRM",
+      "point": "Lowest cost at comparable tiers: Enterprise at USD 40.00 vs Pipedrive Premium at USD 49.00 and HubSpot Professional at USD 50.00, while offering more features like AI agents and CPQ.",
+      "source_urls": [
+        "https://www.codestringers.com/articles/zoho-crm-pricing",
+        "https://www.zoho.com/crm/features.html"
+      ]
+    }
+  ],
+  "strengths_weaknesses": [
+    {
+      "company": "Pipedrive",
+      "strengths": [
+        "Visual kanban pipeline designed specifically for sales teams, making adoption straightforward",
+        "Nova meeting intelligence included in all plans at no extra cost",
+        "Strong third-party review scores (G2 4.3, Capterra 4.5, GetApp 4.5)",
+        "Available in 24 languages with global presence in 179 countries",
+        "Activity-based selling methodology embedded in the product"
+      ],
+      "weaknesses": [
+        "No free plan, unlike both competitors",
+        "Smallest integration marketplace at 500+ vs HubSpot's 2,000+ and Zoho's 1,000+",
+        "Narrower feature scope — no HIPAA compliance, CPQ, developer sandbox, or journey orchestration",
+        "Add-ons for lead generation, projects, and campaigns add significant cost on top of base pricing",
+        "Customer support noted as a weak point by TechRadar"
+      ]
+    },
+    {
+      "company": "HubSpot CRM",
+      "strengths": [
+        "Permanent free CRM tier with robust feature set including AI assistant",
+        "Largest integration ecosystem at 2,000+ apps",
+        "Broadest platform spanning marketing, sales, service, data, and content",
+        "Largest customer base at 306,000+ customers",
+        "Strong analyst and media recognition (Forbes, TechRadar)"
+      ],
+      "weaknesses": [
+        "Paid plans are the most expensive at comparable tiers (Starter USD 20, Professional USD 50, Enterprise USD 75)",
+        "Frequent complaints about poor customer service on Trustpilot",
+        "Platform breadth may overwhelm teams that only need sales CRM functionality"
+      ]
+    },
+    {
+      "company": "Zoho CRM",
+      "strengths": [
+        "Most affordable paid plans across all tiers with up to 34% savings on annual billing",
+        "Free edition for up to 3 users forever",
+        "Most advanced feature set including AI agents, CPQ, Canvas design studio, Blueprint, and HIPAA compliance",
+        "1,000+ integrations and pricing in 15 currencies",
+        "Dedicated migration program (Zwitch) eases switching from competitors"
+      ],
+      "weaknesses": [
+        "Headquartered in India, which may raise data residency concerns for some regulated Western customers",
+        "Named only a Challenger (not Leader) in 2026 Gartner Magic Quadrant",
+        "Shorter free trial at 15 days vs Pipedrive's 14 days (comparable, but free tier mitigates this)"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "text": "Introduce a free tier to compete with HubSpot's permanent free plan and Zoho's free edition for up to 3 users, which currently give both competitors an acquisition advantage at the top of funnel.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.hubspot.com/products/crm",
+        "https://www.zoho.com/crm/zohocrm-pricing.html"
+      ]
+    },
+    {
+      "text": "Expand the integration marketplace beyond 500+ apps to close the gap with Zoho's 1,000+ and HubSpot's 2,000+, as integrations are a key decision factor for SMBs building their tech stack.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.pipedrive.com/en/pricing",
+        "https://www.hubspot.com/products/crm",
+        "https://www.zoho.com/crm/"
+      ]
+    },
+    {
+      "text": "Add HIPAA compliance to unlock healthcare and regulated industry verticals where Zoho CRM already competes from its Standard tier at USD 14.00 per user per month.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.zoho.com/crm/zohocrm-pricing.html"
+      ]
+    },
+    {
+      "text": "Leverage Nova meeting intelligence as a unique bundled differentiator in competitive positioning, since neither HubSpot nor Zoho include equivalent meeting AI in all plans at no extra cost.",
+      "basis": "interpretation",
+      "source_urls": []
+    }
+  ],
+  "threats": [
+    {
+      "text": "Zoho CRM undercuts Pipedrive at every comparable tier (e.g., Enterprise USD 40.00 vs Premium USD 49.00; Ultimate USD 52.00 vs Ultimate USD 69.00) while offering broader features including CPQ, AI agents, and HIPAA compliance, creating strong pricing pressure.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.codestringers.com/articles/zoho-crm-pricing",
+        "https://www.zoho.com/crm/features.html",
+        "https://www.pipedrive.com/en/pricing"
+      ]
+    },
+    {
+      "text": "HubSpot's permanent free CRM with AI assistant and 2,000+ integrations captures prospects before they evaluate paid alternatives like Pipedrive, creating a significant top-of-funnel disadvantage.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.hubspot.com/products/crm"
+      ]
+    },
+    {
+      "text": "Both competitors serve broader business functions beyond sales (HubSpot: marketing, service, content; Zoho: team licenses for legal, finance, marketing), which may lead to consolidation decisions that exclude Pipedrive as companies grow.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.hubspot.com/products",
+        "https://www.zoho.com/crm/zohocrm-pricing.html"
+      ]
+    },
+    {
+      "text": "Zoho's Zwitch migration program actively targets customers of competing CRMs, reducing switching costs for Pipedrive customers considering alternatives.",
+      "basis": "evidence",
+      "source_urls": [
+        "https://www.zoho.com/crm/"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Introduce a limited free plan (e.g., 2-3 users with basic pipeline and contact management) to neutralize HubSpot and Zoho's free tier advantage and improve top-of-funnel acquisition.",
+      "rationale": "Both HubSpot and Zoho offer permanent free tiers that capture prospects before they reach Pipedrive's 14-day trial. A free tier would let Pipedrive compete at the initial evaluation stage, which is critical given the customer's pricing sensitivity.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 2,
+      "action": "Reduce pricing on mid and upper tiers to close the gap with Zoho CRM, particularly at the Enterprise/Premium level where Zoho is USD 9 cheaper (USD 40 vs USD 49) with more features.",
+      "rationale": "Zoho undercuts Pipedrive at every paid tier while offering broader capabilities. Price-sensitive SMB buyers doing direct comparisons will see Pipedrive as more expensive for less. Narrowing this gap is essential for competitive positioning.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 3,
+      "action": "Accelerate integration marketplace expansion toward 1,000+ apps, prioritizing high-demand categories like accounting, e-commerce, and industry-specific tools.",
+      "rationale": "Pipedrive's 500+ integrations are half of Zoho's 1,000+ and a quarter of HubSpot's 2,000+. For SMBs evaluating CRMs, breadth of integrations directly affects whether the CRM fits into their existing workflow.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 4,
+      "action": "Add HIPAA compliance and explore regulated-industry certifications to open healthcare and financial services verticals.",
+      "rationale": "Zoho CRM offers HIPAA compliance from its Standard plan at USD 14.00/month, addressing a growing segment. Pipedrive has no equivalent, leaving an entire vertical unaddressable.",
+      "basis": "evidence"
+    },
+    {
+      "priority": 5,
+      "action": "Develop a migration assistance program equivalent to Zoho's Zwitch to actively capture dissatisfied users from competitors, particularly HubSpot users who report poor customer service on Trustpilot.",
+      "rationale": "HubSpot has significant Trustpilot complaints about customer service. A structured migration program with hands-on support could convert frustrated HubSpot users, especially since Pipedrive's review scores on support-adjacent platforms are strong.",
+      "basis": "interpretation"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pipedrive.com/",
+      "kind": "page",
+      "company": "Pipedrive",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.pipedrive.com/en/pricing",
+      "kind": "page",
+      "company": "Pipedrive",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.pipedrive.com/en/products",
+      "kind": "page",
+      "company": "Pipedrive",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.pipedrive.com/en/about",
+      "kind": "page",
+      "company": "Pipedrive",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.pipedrive.com/en/crm/features",
+      "kind": "page",
+      "company": "Pipedrive",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.hubspot.com/products/crm",
+      "kind": "page",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.hubspot.com/pricing/smart-crm",
+      "kind": "page",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.hubspot.com/company/contact",
+      "kind": "page",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.hubspot.com/pricing/crm",
+      "kind": "page",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": false,
+      "status": 200
+    },
+    {
+      "url": "https://www.hubspot.com/products",
+      "kind": "page",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.zoho.com/crm/",
+      "kind": "page",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+      "kind": "page",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.zoho.com/crm/features.html",
+      "kind": "page",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.zoho.com/aboutus.html",
+      "kind": "page",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.zoho.com/crm/zohocrm-pricing-calculator.html",
+      "kind": "page",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.forbes.com/advisor/business/software/hubspot-crm-review/",
+      "kind": "search_result",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.trustpilot.com/review/hubspot.com",
+      "kind": "search_result",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://tldv.io/blog/hubspot-review/",
+      "kind": "search_result",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.techradar.com/reviews/hubspot-crm-review",
+      "kind": "search_result",
+      "company": "HubSpot CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.codestringers.com/articles/zoho-crm-pricing",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.bickertmanagement.com/blogs/post/zoho-crm-pricing-2026-which-edition-do-you-actually-need",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.capterra.com/p/155928/Zoho-CRM/pricing/",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.zoho.com/crm/crm-pricing-calculator.html",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.gartner.com/reviews/product/zoho-crm",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://www.forbes.com/advisor/business/software/zoho-crm-review/",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    },
+    {
+      "url": "https://simple.wikipedia.org/wiki/Zoho_Corporation",
+      "kind": "search_result",
+      "company": "Zoho CRM",
+      "fetched_at": "2026-12-18T10:13:05.842Z",
+      "ok": true,
+      "status": null
+    }
+  ],
+  "limitations": [
+    "HubSpot CRM go-to-market strategy details were not available in the sources, limiting direct comparison of sales motions and channel strategies.",
+    "Zoho CRM pricing data came from third-party sources (Capterra, Codestringers, Bickert Management) rather than Zoho's own pricing page for some tiers, which may not reflect current or region-specific pricing.",
+    "No detailed feature-by-feature comparison data was available; feature assessments are based on marketing descriptions from each company's website.",
+    "Customer churn rates, revenue figures, and market share data were not available for any of the three companies.",
+    "Review data varied in depth: HubSpot had Trustpilot complaints documented but Pipedrive and Zoho lacked equivalent Trustpilot data for balanced comparison.",
+    "Add-on pricing for HubSpot and Zoho was not provided, making total cost of ownership comparisons at equivalent feature parity incomplete.",
+    "2 of 15 pages could not be fetched or had no readable text."
+  ],
+  "meta": {
+    "model": "claude-opus-4-6",
+    "generated_at": "2026-12-18T10:14:29.069Z",
+    "started_at": "2026-12-18T10:12:56.141Z",
+    "priorities": [
+      "pricing",
+      "features"
+    ],
+    "dimensions": [
+      "pricing",
+      "features",
+      "positioning",
+      "target_customers",
+      "go_to_market"
+    ],
+    "base_currency": "USD",
+    "usage": {
+      "input_tokens": 40925,
+      "output_tokens": 8913
+    }
+  },
+  "market_perspective": "All three companies operate globally and compete head-to-head in North America and Europe, where most SMB CRM purchasing decisions are made. Pipedrive and HubSpot are both US-headquartered, while Zoho is headquartered in India with a US office in Austin, giving Zoho a cost-structure advantage reflected in its lower price points. Zoho lists prices in 15 currencies including INR and regional currencies for emerging markets, suggesting deeper localization in regions like the Middle East and Africa where Pipedrive may have less traction. All prices in this analysis are shown in USD as listed by each vendor, so currency conversion is not a factor in these comparisons.",
+  "pricing": {
+    "base_currency": "USD",
+    "base_currency_reason": "Pipedrive lists its prices in USD",
+    "rates": {
+      "as_of": "2025 average (approximate)",
+      "per_one_unit_in_base": {},
+      "note": "Fixed reference rates, not live market rates."
+    },
+    "plans": [
+      {
+        "company": "Pipedrive",
+        "plan": "Lite",
+        "amount": 14,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 14,
+        "monthly_in_base": 14,
+        "source_url": "https://www.pipedrive.com/en/pricing"
+      },
+      {
+        "company": "Pipedrive",
+        "plan": "Growth",
+        "amount": 24,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 24,
+        "monthly_in_base": 24,
+        "source_url": "https://www.pipedrive.com/en/pricing"
+      },
+      {
+        "company": "Pipedrive",
+        "plan": "Premium",
+        "amount": 49,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 49,
+        "monthly_in_base": 49,
+        "source_url": "https://www.pipedrive.com/en/pricing"
+      },
+      {
+        "company": "Pipedrive",
+        "plan": "Ultimate",
+        "amount": 69,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 69,
+        "monthly_in_base": 69,
+        "source_url": "https://www.pipedrive.com/en/pricing"
+      },
+      {
+        "company": "HubSpot CRM",
+        "plan": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 0,
+        "monthly_in_base": 0,
+        "source_url": "https://www.hubspot.com/products/crm"
+      },
+      {
+        "company": "HubSpot CRM",
+        "plan": "Starter",
+        "amount": 20,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 20,
+        "monthly_in_base": 20,
+        "source_url": "https://www.hubspot.com/products/crm"
+      },
+      {
+        "company": "HubSpot CRM",
+        "plan": "Professional",
+        "amount": 50,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 50,
+        "monthly_in_base": 50,
+        "source_url": "https://www.hubspot.com/products/crm"
+      },
+      {
+        "company": "HubSpot CRM",
+        "plan": "Enterprise",
+        "amount": 75,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 75,
+        "monthly_in_base": 75,
+        "source_url": "https://www.hubspot.com/products/crm"
+      },
+      {
+        "company": "Zoho CRM",
+        "plan": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 0,
+        "monthly_in_base": 0,
+        "source_url": "https://www.zoho.com/crm/zohocrm-pricing.html"
+      },
+      {
+        "company": "Zoho CRM",
+        "plan": "Standard",
+        "amount": 14,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 14,
+        "monthly_in_base": 14,
+        "source_url": "https://www.capterra.com/p/155928/Zoho-CRM/pricing/"
+      },
+      {
+        "company": "Zoho CRM",
+        "plan": "Professional",
+        "amount": 23,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 23,
+        "monthly_in_base": 23,
+        "source_url": "https://www.codestringers.com/articles/zoho-crm-pricing"
+      },
+      {
+        "company": "Zoho CRM",
+        "plan": "Enterprise",
+        "amount": 40,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 40,
+        "monthly_in_base": 40,
+        "source_url": "https://www.codestringers.com/articles/zoho-crm-pricing"
+      },
+      {
+        "company": "Zoho CRM",
+        "plan": "Ultimate",
+        "amount": 52,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 52,
+        "monthly_in_base": 52,
+        "source_url": "https://www.bickertmanagement.com/blogs/post/zoho-crm-pricing-2026-which-edition-do-you-actually-need"
+      },
+      {
+        "company": "Zoho CRM",
+        "plan": "CRM Plus",
+        "amount": 57,
+        "currency": "USD",
+        "period": "month",
+        "unit": "per_user",
+        "amount_in_base": 57,
+        "monthly_in_base": 57,
+        "source_url": "https://www.zoho.com/crm/crm-pricing-calculator.html"
+      }
+    ],
+    "unconverted_currencies": []
+  }
+}

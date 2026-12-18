@@ -15,11 +15,19 @@ from app.services.google_oauth import GoogleAuthRevoked, GoogleOAuthError
 log = logging.getLogger(__name__)
 
 
+RECIPIENT_IS_SENDER = "The recipient must be a different address from the connected Gmail sender"
+
+
 class SendNotAllowed(Exception):
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, status_code: int = 409):
         super().__init__(message)
         self.code = code
         self.message = message
+        self.status_code = status_code
+
+
+def same_address(a: str, b: str) -> bool:
+    return a.strip().lower() == b.strip().lower()
 
 
 def pending_email(session: Session, job_id: uuid.UUID) -> Email | None:
@@ -34,12 +42,17 @@ def send_report(session: Session, job: Job, recipient: str | None = None) -> Ema
         raise SendNotAllowed("send_in_progress", "This report is already being sent")
 
     account = get_active_email_account(session, job.customer_id)
+    recipient = recipient or job.recipient_email
+    if not recipient:
+        raise SendNotAllowed("no_recipient", "Give recipient_email: the address the report is sent to", 422)
+    if account and same_address(recipient, account.sender_email):
+        raise SendNotAllowed("recipient_is_sender", RECIPIENT_IS_SENDER, 422)
     email = Email(
         job_id=job.id,
         customer_id=job.customer_id,
         email_account_id=account.id if account else None,
         sender_email=account.sender_email if account else None,
-        recipient_email=recipient or job.recipient_email or (account.sender_email if account else ""),
+        recipient_email=recipient,
     )
     session.add(email)
     session.commit()
@@ -47,8 +60,6 @@ def send_report(session: Session, job: Job, recipient: str | None = None) -> Ema
 
     if account is None:
         return _finish(session, email, "gmail_not_connected", "Connect a Gmail account first")
-    if not email.recipient_email:
-        return _finish(session, email, "no_recipient", "No recipient email address")
 
     try:
         access_token = google_oauth.refresh_access_token(decrypt(account.refresh_token_enc))

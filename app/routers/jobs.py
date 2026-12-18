@@ -35,9 +35,11 @@ def _own_job(session: Session, customer_id: uuid.UUID, job_id: uuid.UUID) -> Job
 def create_job(data: JobCreate, customer: CurrentCustomer, session: SessionDep) -> JobOut:
     """Starts one analysis. Returns at once; poll GET /jobs/{id}. A job that could not start comes back `failed`."""
     account = get_active_email_account(session, customer.id)
-    recipient = str(data.recipient_email) if data.recipient_email else (account.sender_email if account else None)
+    recipient = str(data.recipient_email) if data.recipient_email else None
     if data.send_on_complete and account is None:
         raise HTTPException(status.HTTP_409_CONFLICT, "send_on_complete needs a connected Gmail account: POST /oauth/google/start")
+    if recipient and account and mailer.same_address(recipient, account.sender_email):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, mailer.RECIPIENT_IS_SENDER)
     job = job_service.create_job(session, customer, data, recipient)
     return job_out(session, job)
 
@@ -85,5 +87,5 @@ def send_report(job_id: uuid.UUID, customer: CurrentCustomer, session: SessionDe
     try:
         email = mailer.send_report(session, job, recipient)
     except mailer.SendNotAllowed as err:
-        raise HTTPException(status.HTTP_409_CONFLICT, err.message) from None
+        raise HTTPException(err.status_code, err.message) from None
     return EmailOut(**email.model_dump())

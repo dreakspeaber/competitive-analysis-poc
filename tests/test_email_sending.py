@@ -36,23 +36,34 @@ def test_end_to_end_send_on_complete(client, world):
     assert len(world.sent) == 1
 
 
-def test_recipient_defaults_to_the_connected_address(client, world):
+def test_recipient_must_be_given_and_differ_from_the_sender(client, world):
     _, h = make_customer()
     connect(client, world, h)
-    job, _ = completed_job(client, world, h, send_on_complete=True)
-    assert job["recipient_email"] == "owner-a@gmail.example"
-    assert world.sent[0]["To"] == "owner-a@gmail.example"
+    # auto-send needs a recipient; the sender's own address is never used as one
+    r = client.post("/jobs", json=job_request(send_on_complete=True, recipient_email=None), headers=h)
+    assert r.status_code == 422 and "recipient_email" in r.text
+    r = client.post("/jobs", json=job_request(recipient_email="Owner-A@gmail.example"), headers=h)
+    assert r.status_code == 422 and "different address" in r.text
+
+    job, _ = completed_job(client, world, h, recipient_email=None)
+    assert job["recipient_email"] is None
+    r = client.post(f"/jobs/{job['id']}/send", headers=h)
+    assert r.status_code == 422 and "recipient_email" in r.text
+    r = client.post(f"/jobs/{job['id']}/send", json={"recipient_email": "owner-a@gmail.example"}, headers=h)
+    assert r.status_code == 422 and "different address" in r.text
+    assert world.sent == []
+    assert client.get(f"/jobs/{job['id']}", headers=h).json()["emails"] == []
 
 
 def test_manual_send_and_resend_to_another_recipient(client, world):
     _, h = make_customer()
     connect(client, world, h)
-    job, _ = completed_job(client, world, h)
+    job, _ = completed_job(client, world, h, recipient_email="ceo@acme.example")
     assert world.sent == []
     r1 = client.post(f"/jobs/{job['id']}/send", headers=h)
     r2 = client.post(f"/jobs/{job['id']}/send", json={"recipient_email": "board@acme.example"}, headers=h)
     assert r1.status_code == r2.status_code == 201
-    assert [m["To"] for m in world.sent] == ["owner-a@gmail.example", "board@acme.example"]
+    assert [m["To"] for m in world.sent] == ["ceo@acme.example", "board@acme.example"]
     assert len(client.get(f"/jobs/{job['id']}", headers=h).json()["emails"]) == 2
 
 

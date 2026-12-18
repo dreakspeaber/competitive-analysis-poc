@@ -1,7 +1,7 @@
 # n8n workflow
 
 `competitive-analysis.workflow.json` is the one workflow every customer's job runs through
-(Option B in the design doc: web search, page fetch, two Claude passes). It is generated from
+(web search, page fetch, two Claude passes). It is generated from
 the Code node sources in `code/` by `build_workflow.mjs`, so edit `code/*.js`, then:
 
 ```bash
