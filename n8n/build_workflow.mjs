@@ -140,7 +140,7 @@ const nodes = [
       options: {
         timeout: 15000,
         batching: { batch: { batchSize: 3, batchInterval: 1000 } },
-        response: { response: { fullResponse: true, neverError: true, responseFormat: 'text' } },
+        response: { response: { fullResponse: true, neverError: true, responseFormat: 'text', outputPropertyName: 'data' } },
       },
     },
     name: 'Fetch pages',

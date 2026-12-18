@@ -26,8 +26,8 @@ async function happyPath({ pass2 } = {}) {
   out['URL list'] = await runNode('URL list', out['Collect search'], out);
   const fetched = out['URL list'].map((u, i) =>
     i === 1
-      ? { statusCode: 404, headers: { 'content-type': 'text/html' }, body: 'Not found' }
-      : { statusCode: 200, headers: { 'content-type': 'text/html; charset=utf-8' }, body: html(u.url) },
+      ? { statusCode: 404, statusMessage: 'Not Found', headers: { 'content-type': 'text/html' }, data: 'Not found' }
+      : { statusCode: 200, statusMessage: 'OK', headers: { 'content-type': 'text/html; charset=utf-8' }, data: html(u.url) },
   );
   out['Clean pages'] = await runNode('Clean pages', fetched, out);
   out['Pass 1 prompts'] = await runNode('Pass 1 prompts', out['Clean pages'], out);
@@ -126,6 +126,20 @@ test('Clean pages strips markup and marks failed pages ok: false', async () => {
   assert.ok(page.text.length <= 8000);
   assert.equal(cleaned.sources.filter((s) => !s.ok).length, 1);
   assert.equal(cleaned.sources.find((s) => !s.ok).status, 404);
+});
+
+test('Fetch pages puts the page where Clean pages reads it', () => {
+  // n8n's HTTP Request node (text format, full response) returns {data, headers, statusCode, statusMessage}.
+  const fetch = workflow.nodes.find((n) => n.name === 'Fetch pages');
+  assert.equal(fetch.parameters.options.response.response.outputPropertyName, 'data');
+  assert.equal(fetch.parameters.options.response.response.responseFormat, 'text');
+});
+
+test('Clean pages accepts 200 pages and counts them ok', async () => {
+  const out = await happyPath();
+  const cleaned = out['Clean pages'][0];
+  assert.equal(cleaned.pages_ok, cleaned.sources.length - 1);
+  assert.ok(cleaned.companies.every((c) => c.pages.length > 0));
 });
 
 test('Clean pages fails with research_failed when nothing usable came back', async () => {

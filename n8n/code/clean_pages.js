@@ -47,11 +47,13 @@ pages.forEach((item, i) => {
   const status = typeof j.statusCode === 'number' ? j.statusCode : null;
   const headers = j.headers || {};
   const ctype = String(headers['content-type'] || headers['Content-Type'] || '');
-  let ok = !j.error && status !== null && status >= 200 && status < 300 && typeof j.body === 'string';
+  // With responseFormat "text" and fullResponse, n8n puts the page in the output property ("data"), not "body".
+  const page = typeof j.data === 'string' ? j.data : typeof j.body === 'string' ? j.body : null;
+  let ok = !j.error && status !== null && status >= 200 && status < 300 && page !== null;
   if (ok && ctype && !/html|text\/plain|xml/i.test(ctype)) ok = false;
   let text = '';
   if (ok) {
-    text = htmlToText(j.body).slice(0, MAX);
+    text = htmlToText(page).slice(0, MAX);
     if (text.length < 200) ok = false;
   }
   const company = companies[ref.company_index];
