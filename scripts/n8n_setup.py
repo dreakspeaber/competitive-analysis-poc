@@ -4,6 +4,11 @@ Run from the project root, with n8n up (docker compose --env-file .env -f n8n/do
 
     python -m scripts.n8n_setup
 
+To use an n8n container you already run instead of the one in n8n/docker-compose.yml, name it,
+either with N8N_CONTAINER in .env or on the command line:
+
+    python -m scripts.n8n_setup --container n8n
+
 It reads the secrets from .env and hands them to n8n's CLI over stdin, so they are never
 printed, passed as command-line arguments or written to the repo. Safe to run again: the
 credentials and workflow keep fixed IDs and are overwritten in place.
@@ -36,13 +41,43 @@ CREDENTIALS = [
 ]
 
 
+def container_name() -> str:
+    """The existing container to use, from --container NAME or N8N_CONTAINER; empty means the compose service."""
+    if "--container" in sys.argv:
+        i = sys.argv.index("--container")
+        if i + 1 >= len(sys.argv):
+            sys.exit("--container needs a container name")
+        return sys.argv[i + 1]
+    return settings.n8n_container
+
+
 def exec_in_n8n(script: str, stdin: str | None = None) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        [*COMPOSE, "exec", "-T", "n8n", "sh", "-c", script],
-        input=stdin,
-        text=True,
-        capture_output=True,
-    )
+    name = container_name()
+    target = ["docker", "exec", "-i", name] if name else [*COMPOSE, "exec", "-T", "n8n"]
+    return subprocess.run([*target, "sh", "-c", script], input=stdin, text=True, capture_output=True)
+
+
+def n8n_is_running() -> bool:
+    name = container_name()
+    if name:
+        out = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", name], capture_output=True, text=True)
+        return out.stdout.strip() == "true"
+    out = subprocess.run([*COMPOSE, "ps", "--status", "running", "-q", "n8n"], capture_output=True, text=True)
+    return bool(out.stdout.strip())
+
+
+def restart_n8n() -> None:
+    name = container_name()
+    cmd = ["docker", "restart", name] if name else [*COMPOSE, "restart", "n8n"]
+    subprocess.run(cmd, check=True, capture_output=True)
+
+
+def publish_workflow() -> subprocess.CompletedProcess:
+    """n8n 2.x publishes; n8n 1.x has no publish command and activates instead."""
+    result = exec_in_n8n(f"n8n publish:workflow --id={WORKFLOW_ID}")
+    if result.returncode != 0 and "publish:workflow" in (result.stdout + result.stderr) and "not found" in (result.stdout + result.stderr).lower():
+        result = exec_in_n8n(f"n8n update:workflow --id={WORKFLOW_ID} --active=true")
+    return result
 
 
 def check(result: subprocess.CompletedProcess, step: str) -> None:
@@ -112,9 +147,12 @@ def webhook_rejects_missing_secret() -> bool:
 
 def main() -> None:
     n8n_base_url()  # fail early if the port settings disagree
-    running = subprocess.run([*COMPOSE, "ps", "--status", "running", "-q", "n8n"], capture_output=True, text=True)
-    if not running.stdout.strip():
+    if not n8n_is_running():
+        if container_name():
+            sys.exit(f"The container '{container_name()}' is not running. Start it with: docker start {container_name()}")
         sys.exit("n8n is not running. Start it with: docker compose --env-file .env -f n8n/docker-compose.yml up -d")
+    version = exec_in_n8n("n8n --version")
+    print(f"n8n {version.stdout.strip() or 'version unknown'} in " + (f"container '{container_name()}'" if container_name() else "the compose service"))
 
     temp = "umask 077; f=$(mktemp); cat > \"$f\"; {cmd} --input=\"$f\"; rc=$?; rm -f \"$f\"; exit $rc"
     payload, missing = credentials_payload()
@@ -127,11 +165,14 @@ def main() -> None:
 
     exec_in_n8n(f"n8n unpublish:workflow --id={WORKFLOW_ID}")  # fails harmlessly on the first run
     check(exec_in_n8n(temp.format(cmd="n8n import:workflow"), workflow_payload()), "Importing the workflow")
-    check(exec_in_n8n(f"n8n publish:workflow --id={WORKFLOW_ID}"), "Publishing the workflow")
+    check(publish_workflow(), "Publishing the workflow")
     print(f"Workflow imported and published (region {settings.aws_region})")
 
-    subprocess.run([*COMPOSE, "restart", "n8n"], check=True, capture_output=True)
-    wait_for_n8n()
+    # A running n8n registers webhooks for workflows published from the CLI only after a restart.
+    if not webhook_rejects_missing_secret():
+        print("Restarting n8n so it picks up the published workflow")
+        restart_n8n()
+        wait_for_n8n()
     if webhook_rejects_missing_secret():
         print(f"OK: {settings.n8n_webhook_url} is live and rejects calls without X-Trigger-Secret")
     else:
