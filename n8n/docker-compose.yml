@@ -1,0 +1,27 @@
+# Local n8n for the competitive analysis workflow.
+# Start:  docker compose -f n8n/docker-compose.yml up -d     UI: http://localhost:5678
+name: competitive-analysis
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.49.9   # the version the workflow was built and tested against
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"               # reachable from this machine only
+    environment:
+      - GENERIC_TIMEZONE=Asia/Kolkata
+      - TZ=Asia/Kolkata
+      - WEBHOOK_URL=http://localhost:5678/
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PERSONALIZATION_ENABLED=false
+      - EXECUTIONS_TIMEOUT=480                # the workflow sets the same 8 minutes itself
+      - EXECUTIONS_TIMEOUT_MAX=900
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=168           # hours
+      # - EXECUTIONS_DATA_SAVE_ON_SUCCESS=none   # for the demo: keeps job tokens out of n8n's run history
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux, harmless on Mac
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:

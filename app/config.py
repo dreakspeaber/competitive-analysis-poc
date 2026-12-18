@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     n8n_callback_secret: SecretStr = SecretStr("")
     callback_base_url: str = "http://host.docker.internal:8000"
 
+    # Used only by scripts/n8n_setup.py to create the n8n credentials. The backend never calls these APIs.
+    serper_api_key: SecretStr = SecretStr("")
+    aws_bearer_token_bedrock: SecretStr = SecretStr("")
+    aws_region: str = "us-east-1"
+
     callback_token_ttl_minutes: int = 30
     stale_job_minutes: int = 10
 
