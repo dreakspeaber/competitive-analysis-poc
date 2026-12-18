@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     google_client_secret: SecretStr = SecretStr("")
     google_redirect_uri: str = "http://localhost:8000/oauth/google/callback"
 
+    n8n_port: int = 5678  # host port published by n8n/docker-compose.yml
     n8n_webhook_url: str = "http://localhost:5678/webhook/competitive-analysis"
     n8n_trigger_secret: SecretStr = SecretStr("")
     n8n_callback_secret: SecretStr = SecretStr("")

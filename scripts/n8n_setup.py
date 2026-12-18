@@ -1,6 +1,6 @@
 """Load the competitive analysis workflow and its four credentials into the local n8n, then publish it.
 
-Run from the project root, with n8n up (docker compose -f n8n/docker-compose.yml up -d):
+Run from the project root, with n8n up (docker compose --env-file .env -f n8n/docker-compose.yml up -d):
 
     python -m scripts.n8n_setup
 
@@ -17,11 +17,13 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from app.config import settings
 
 ROOT = Path(__file__).resolve().parent.parent
-COMPOSE = ["docker", "compose", "-f", str(ROOT / "n8n" / "docker-compose.yml")]
+ENV_FILE = ROOT / ".env"
+COMPOSE = ["docker", "compose", "--env-file", str(ENV_FILE), "-f", str(ROOT / "n8n" / "docker-compose.yml")]
 WORKFLOW_FILE = ROOT / "n8n" / "competitive-analysis.workflow.json"
 WORKFLOW_ID = "compAnalysisWf01"
 
@@ -78,15 +80,23 @@ def workflow_payload() -> str:
     return json.dumps(workflow)
 
 
+def n8n_base_url() -> str:
+    """Base URL from N8N_WEBHOOK_URL, after checking it uses the port docker compose publishes."""
+    hook = urlsplit(settings.n8n_webhook_url)
+    if hook.port != settings.n8n_port:
+        sys.exit(f"N8N_WEBHOOK_URL uses port {hook.port}, but N8N_PORT is {settings.n8n_port}. Make them match in .env")
+    return f"{hook.scheme}://{hook.netloc}"
+
+
 def wait_for_n8n(timeout: float = 60) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            with urllib.request.urlopen("http://localhost:5678/healthz", timeout=3):
+            with urllib.request.urlopen(f"{n8n_base_url()}/healthz", timeout=3):
                 return
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             time.sleep(2)
-    sys.exit("n8n did not come back on http://localhost:5678")
+    sys.exit(f"n8n did not come back on {n8n_base_url()}")
 
 
 def webhook_rejects_missing_secret() -> bool:
@@ -101,9 +111,10 @@ def webhook_rejects_missing_secret() -> bool:
 
 
 def main() -> None:
+    n8n_base_url()  # fail early if the port settings disagree
     running = subprocess.run([*COMPOSE, "ps", "--status", "running", "-q", "n8n"], capture_output=True, text=True)
     if not running.stdout.strip():
-        sys.exit("n8n is not running. Start it with: docker compose -f n8n/docker-compose.yml up -d")
+        sys.exit("n8n is not running. Start it with: docker compose --env-file .env -f n8n/docker-compose.yml up -d")
 
     temp = "umask 077; f=$(mktemp); cat > \"$f\"; {cmd} --input=\"$f\"; rc=$?; rm -f \"$f\"; exit $rc"
     payload, missing = credentials_payload()

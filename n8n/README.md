@@ -13,7 +13,8 @@ node --test n8n/tests/*.test.mjs  # runs every Code node against sample data, ou
 
 1. Put the secrets in `.env` (see `.env.example`): `N8N_TRIGGER_SECRET`, `N8N_CALLBACK_SECRET`,
    `SERPER_API_KEY`, `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION`.
-2. `docker compose -f n8n/docker-compose.yml up -d`, open http://localhost:5678 and create the owner account.
+2. `docker compose --env-file .env -f n8n/docker-compose.yml up -d`, open http://localhost:5678 and create the owner account.
+   If another n8n already uses port 5678, set `N8N_PORT=5679` in `.env` and change `N8N_WEBHOOK_URL` to the same port.
 3. `python -m scripts.n8n_setup` creates the four credentials, imports the workflow, publishes it
    and checks that the webhook rejects calls without `X-Trigger-Secret`. Run it again after any change.
 
