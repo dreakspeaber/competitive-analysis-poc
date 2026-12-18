@@ -12,7 +12,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # then fill in the values
-python -m scripts.seed_customers   # prints Customer A and B API keys once
+python -m scripts.seed_customers   # prints Customer A and B login emails and passwords once
 fastapi dev app/main.py     # http://localhost:8000/docs
 ```
 
@@ -22,11 +22,16 @@ The n8n workflow, its Docker Compose file and its setup script are described in 
 
 ## API
 
-Every call except the OAuth callback and the n8n callback needs `X-API-Key`. A customer only ever sees its own jobs.
+Every call except signup, login, the OAuth callback and the n8n callback needs `Authorization: Bearer <token>`,
+where the token comes from `POST /auth/login`. Tokens last 24 hours (`AUTH_TOKEN_TTL_MINUTES`) and end at once on logout;
+only their SHA-256 hash is stored, and passwords are stored as salted scrypt. A customer only ever sees its own jobs.
 
 | Method and path | Does |
 |---|---|
-| `GET /me` | Who the key belongs to, and the connected sender address |
+| `POST /auth/signup` | Creates a customer and its first user: `email`, `password` (8+ characters), `customer_name` |
+| `POST /auth/login` | `email`, `password` → `access_token`, `token_type`, `expires_at`, `expires_in_seconds` |
+| `POST /auth/logout` | Ends this token; `?all=true` ends every token of the user |
+| `GET /me` | The signed-in user's customer, email, and the connected sender address |
 | `POST /oauth/google/start` | Returns Google's consent URL (PKCE, `gmail.send` + email only, valid 10 minutes) |
 | `GET /oauth/google/callback` | Google redirects the browser here; stores the encrypted refresh token |
 | `GET /me/email-account` | The connected Gmail account and its status (`active`, `revoked`, `error`) |
@@ -44,7 +49,9 @@ Code layout: `app/routers/` holds the HTTP layer, and `app/services/` holds the 
 ## User flow
 
 ```bash
-H="X-API-Key: <Customer A key>"
+TOKEN=$(curl -s -X POST localhost:8000/auth/login -H 'Content-Type: application/json' \
+  -d '{"email": "customer-a@example.com", "password": "<printed by the seed script>"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+H="Authorization: Bearer $TOKEN"
 # 1. Connect Gmail: open the returned URL in a browser signed in to the sending account
 curl -s -X POST localhost:8000/oauth/google/start -H "$H"
 curl -s localhost:8000/me -H "$H"                       # sender_email is now set
@@ -56,6 +63,8 @@ curl -s -X POST localhost:8000/jobs -H "$H" -H 'Content-Type: application/json' 
   "recipient_email": "you@example.com", "send_on_complete": true}'
 # 3. Poll until completed; the email goes out by itself, or send it again with POST /jobs/{id}/send
 curl -s localhost:8000/jobs/<id> -H "$H"
+# 4. Log out: the token stops working at once
+curl -s -X POST localhost:8000/auth/logout -H "$H"
 ```
 
 Google Cloud setup: the OAuth client must list `GOOGLE_REDIRECT_URI` as an authorized redirect URI, the Gmail API

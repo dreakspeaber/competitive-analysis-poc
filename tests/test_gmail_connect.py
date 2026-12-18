@@ -16,7 +16,7 @@ def connect(client, world, headers, code="good-code"):
     return client.get("/oauth/google/callback", params={"state": state, "code": code})
 
 
-def test_start_needs_an_api_key(client):
+def test_start_needs_a_bearer_token(client):
     assert client.post("/oauth/google/start").status_code == 401
 
 

@@ -13,7 +13,7 @@ from sqlmodel import Session, select
 
 from app.config import settings
 from app.db import engine
-from app.models import Email, EmailStatus, Job, JobStatus, OAuthState, utcnow
+from app.models import AuthToken, Email, EmailStatus, Job, JobStatus, OAuthState, utcnow
 
 log = logging.getLogger(__name__)
 
@@ -49,8 +49,19 @@ def run_once(session: Session, now: datetime | None = None) -> dict[str, int]:
     states = session.execute(
         delete(OAuthState).where(or_(OAuthState.expires_at < now - timedelta(days=1), OAuthState.used_at.is_not(None)))
     )
+    # Expired or logged-out tokens can never authenticate again; keep them a day for the record, then drop them.
+    tokens = session.execute(
+        delete(AuthToken).where(
+            or_(AuthToken.expires_at < now - timedelta(days=1), AuthToken.revoked_at < now - timedelta(days=1))
+        )
+    )
     session.commit()
-    counts = {"jobs_timed_out": len(stale_jobs), "emails_interrupted": len(stuck_emails), "oauth_states_deleted": states.rowcount}
+    counts = {
+        "jobs_timed_out": len(stale_jobs),
+        "emails_interrupted": len(stuck_emails),
+        "oauth_states_deleted": states.rowcount,
+        "auth_tokens_deleted": tokens.rowcount,
+    }
     if stale_jobs or stuck_emails:
         log.warning("Watchdog: %s", counts)
     return counts

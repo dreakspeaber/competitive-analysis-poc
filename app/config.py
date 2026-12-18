@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     callback_token_ttl_minutes: int = 30
     stale_job_minutes: int = 10
     oauth_state_ttl_minutes: int = 10
+    # How long a login's bearer token lasts. Logout ends it sooner.
+    auth_token_ttl_minutes: int = 24 * 60
     # How often the watchdog fails stale jobs and stuck emails. 0 turns the loop off (tests).
     watchdog_interval_seconds: int = 60
     # First wait before retrying a Gmail 429/5xx; doubles each try.

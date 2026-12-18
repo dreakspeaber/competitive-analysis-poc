@@ -1,4 +1,4 @@
-"""Request and response models. Nothing here ever carries a token or secret."""
+"""Request and response models. Only TokenOut (the login response) carries a secret."""
 
 import uuid
 from datetime import datetime
@@ -16,6 +16,42 @@ class MeOut(BaseModel):
     id: uuid.UUID
     name: str
     sender_email: str | None
+    user_email: str
+
+
+# --- Auth ---------------------------------------------------------------------
+
+Password = Annotated[str, StringConstraints(min_length=8, max_length=128)]
+
+
+class SignupIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: Password
+    customer_name: Name
+
+
+class LoginIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
+
+
+class UserOut(BaseModel):
+    id: uuid.UUID
+    email: str
+    customer_id: uuid.UUID
+    customer_name: str
+    created_at: datetime
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_at: datetime
+    expires_in_seconds: int
 
 
 # --- Gmail connection ---------------------------------------------------------

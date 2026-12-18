@@ -119,12 +119,15 @@ class FakeWorld:
 
 
 def make_customer(name: str | None = None) -> tuple[uuid.UUID, dict]:
-    from app.crud.customers import create_customer
+    """A new customer with one user, logged in. Returns the customer id and its Authorization header."""
+    from app.crud.users import create_user, issue_token
     from app.db import engine
 
+    suffix = uuid.uuid4().hex[:8]
     with Session(engine) as s:
-        c, key = create_customer(s, name or f"Customer {uuid.uuid4().hex[:8]}")
-        return c.id, {"X-API-Key": key}
+        user, c = create_user(s, f"user-{suffix}@example.com", "correct-horse-battery", name or f"Customer {suffix}")
+        token, _ = issue_token(s, user)
+        return c.id, {"Authorization": f"Bearer {token}"}
 
 
 def job_request(**over) -> dict:

@@ -165,4 +165,4 @@ def test_customers_only_see_their_own_jobs(client, world):
     assert client.post(f"/jobs/{job['id']}/send", headers=hb).status_code in (404, 409)
     assert client.get("/jobs", headers=hb).json() == []
     assert [j["id"] for j in client.get("/jobs", headers=ha).json()] == [job["id"]]
-    assert client.get("/jobs", headers={"X-API-Key": "nope"}).status_code == 401
+    assert client.get("/jobs", headers={"Authorization": "Bearer nope"}).status_code == 401

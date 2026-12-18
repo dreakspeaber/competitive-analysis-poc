@@ -8,7 +8,7 @@ from sqlalchemy import text
 
 from app.config import settings
 from app.db import SessionDep, create_db_and_tables
-from app.routers import internal, jobs, me, oauth
+from app.routers import auth, internal, jobs, me, oauth
 from app.services import watchdog
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -26,6 +26,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Competitive Analysis POC", version="0.2.0", lifespan=lifespan)
+app.include_router(auth.router)
 app.include_router(me.router)
 app.include_router(oauth.router)
 app.include_router(jobs.router)
