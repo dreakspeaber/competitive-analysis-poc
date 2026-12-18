@@ -135,6 +135,7 @@ const nodes = [
         parameters: [
           { name: 'User-Agent', value: 'Mozilla/5.0 (compatible; CompetitiveAnalysisPOC/1.0)' },
           { name: 'Accept', value: 'text/html,application/xhtml+xml;q=0.9,text/plain;q=0.8,*/*;q=0.5' },
+          { name: 'Accept-Language', value: 'en-US,en;q=0.9' },
         ],
       },
       options: {
@@ -153,6 +154,19 @@ const nodes = [
   codeNode('Pass 1 prompts', 'pass1_prompts'),
   llmNode('LLM pass 1', "={{ $('Config').first().json.settings.pass1.timeoutMs }}"),
   codeNode('Check pass 1', 'check_pass1'),
+  codeNode('FX request', 'fx_request'),
+  {
+    parameters: { url: '={{ $json.url }}', options: { timeout: 10000 } },
+    name: 'FX rates',
+    type: 'n8n-nodes-base.httpRequest',
+    typeVersion: 4.2,
+    position: pos(),
+    retryOnFail: true,
+    maxTries: 2,
+    waitBetweenTries: 2000,
+    onError: 'continueRegularOutput',
+  },
+  codeNode('Convert prices', 'convert_prices'),
   codeNode('Pass 2 prompt', 'pass2_prompt'),
   llmNode('LLM pass 2', "={{ $('Config').first().json.settings.pass2.timeoutMs }}"),
   codeNode('Validate result', 'validate_result'),
@@ -167,7 +181,7 @@ for (const n of nodes) if (n.onError === undefined) delete n.onError;
 
 const chain = [
   'Webhook', 'Respond 202', 'Config', 'Callback: running', 'Build queries', 'Serper search', 'Collect search',
-  'URL list', 'Fetch pages', 'Clean pages', 'Pass 1 prompts', 'LLM pass 1', 'Check pass 1', 'Pass 2 prompt',
+  'URL list', 'Fetch pages', 'Clean pages', 'Pass 1 prompts', 'LLM pass 1', 'Check pass 1', 'FX request', 'FX rates', 'Convert prices', 'Pass 2 prompt',
   'LLM pass 2', 'Validate result', 'Callback: completed',
 ];
 const link = (node) => ({ node, type: 'main', index: 0 });

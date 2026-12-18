@@ -54,6 +54,7 @@ curl -s -X POST localhost:8000/jobs -H "$H" -H 'Content-Type: application/json' 
   "competitors": [{"name": "Coda"}, {"name": "Confluence"}],
   "priorities": ["pricing", "features"],
   "recipient_email": "you@example.com", "send_on_complete": true}'
+# Optional: add "currency": "EUR" to get every price in EUR; by default prices use the currency of your own plans.
 # 3. Poll until completed; the email goes out by itself, or send it again with POST /jobs/{id}/send
 curl -s localhost:8000/jobs/<id> -H "$H"
 ```

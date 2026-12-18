@@ -30,7 +30,7 @@ function errorText(e) {
 const companies = cfg.companies.map((c) => ({ ...c, snippets: [], urls: [] }));
 let failed = 0;
 let lastError = '';
-const TOPIC_ORDER = ['pricing', 'features', 'reviews'];
+const TOPIC_ORDER = ['pricing', 'features', 'reviews', 'company'];
 
 results.forEach((item, i) => {
   const src = queries[i] && queries[i].json;

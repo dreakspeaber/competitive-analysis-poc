@@ -29,6 +29,8 @@ def trigger(job_id: uuid.UUID, request: dict, callback_token: str) -> str | None
         "competitors": request["competitors"],
         "priorities": request.get("priorities", []),
     }
+    if request.get("currency"):
+        payload["currency"] = request["currency"]
     headers = {"X-Trigger-Secret": settings.n8n_trigger_secret.get_secret_value()}
     try:
         with http.client(timeout=10) as c:

@@ -46,6 +46,47 @@
 </td></tr>
 {% endif %}
 
+{% if markets or market_perspective %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Markets and regions</h2>
+  {% if market_perspective %}<p style="margin:0 0 8px;white-space:pre-line;">{{ market_perspective }}</p>{% endif %}
+  {% if markets %}
+  <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+    <tr style="background:#f9fafb;"><th align="left" style="border:1px solid #e5e7eb;">Company</th><th align="left" style="border:1px solid #e5e7eb;">Headquarters</th><th align="left" style="border:1px solid #e5e7eb;">Sells in</th><th align="left" style="border:1px solid #e5e7eb;">Scope</th></tr>
+    {% for m in markets %}
+    <tr>
+      <th align="left" valign="top" style="border:1px solid #e5e7eb;">{{ m.get('company') }}</th>
+      <td valign="top" style="border:1px solid #e5e7eb;{% if not m.get('hq_country') %}color:#9ca3af;{% endif %}">{{ m.get('hq_country') or 'Not stated' }}{{ cites(m.get('source_urls') or []) }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;{% if not m.get('regions') %}color:#9ca3af;{% endif %}">{{ (m.get('regions') or ['Not stated']) | join(', ') }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ market_scopes.get(m.get('market_scope'), 'Not stated') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</td></tr>
+{% endif %}
+
+{% if pricing and pricing.rows %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Prices in {{ pricing.currency }}</h2>
+  <p style="margin:0 0 8px;color:#4b5563;font-size:12px;">
+    {% if pricing.basis == 'requested' %}{{ pricing.currency }} was chosen for this report.{% else %}{{ pricing.currency }} is the currency {{ company }}'s own prices are listed in.{% endif %}&#32;
+    {% if pricing.rates %}Converted at {{ pricing.rates | join('; ') }}{% if pricing.fx_date %} ({{ pricing.fx_provider }}, {{ pricing.fx_date }}){% endif %}. List prices only; taxes, discounts and regional price lists can differ.{% endif %}
+  </p>
+  <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+    <tr style="background:#f9fafb;"><th align="left" style="border:1px solid #e5e7eb;">Company</th><th align="left" style="border:1px solid #e5e7eb;">Plan</th><th align="left" style="border:1px solid #e5e7eb;">Price in {{ pricing.currency }}</th><th align="left" style="border:1px solid #e5e7eb;">As listed</th></tr>
+    {% for p in pricing.rows %}
+    <tr>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ p.company }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ p.plan }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;{% if p.converted == 'not converted' %}color:#9ca3af;{% endif %}">{{ p.converted }}{% if p.monthly %}<br><span style="color:#6b7280;font-size:12px;">≈ {{ p.monthly }}</span>{% endif %}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;color:#4b5563;">{% if p.same_currency %}same{% else %}{{ p.original }}{% endif %}{{ cites([p.source_url]) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</td></tr>
+{% endif %}
+
 {% if profiles %}
 <tr><td style="padding:16px 32px;">
   <h2 style="margin:0 0 8px;font-size:17px;">Company profiles</h2>

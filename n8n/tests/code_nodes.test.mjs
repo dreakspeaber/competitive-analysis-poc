@@ -14,9 +14,9 @@ const expectCode = async (promise, code) => {
 };
 
 // Runs every step of the happy path with fake HTTP answers and returns each node's output.
-async function happyPath({ pass2 } = {}) {
+async function happyPath({ pass2, fx, payloadOver } = {}) {
   const out = {};
-  out['Config'] = await runNode('Config', [webhookItem()]);
+  out['Config'] = await runNode('Config', [webhookItem(payloadOver)]);
   out['Build queries'] = await runNode('Build queries', [{ ok: true }], out);
   const hosts = ['acme.example', 'rival1.example', 'rival2.example'];
   const serper = out['Build queries'].map((q) => ({
@@ -41,13 +41,26 @@ async function happyPath({ pass2 } = {}) {
         { dimension: 'pricing', claim: 'Invented fact', source_url: 'https://made-up.example/' },
       ],
       unavailable: ['go_to_market'],
+      market: p.company_index === 2
+        ? { hq_country: 'Nowhere', regions: [], market_scope: 'global', source_urls: ['https://made-up.example/'] }
+        : { hq_country: p.company_index ? 'India' : 'United States', regions: ['North America', 'Europe'], market_scope: 'multi_region', source_urls: [c.pages[0].url] },
+      price_points: [
+        { plan: 'Starter', amount: p.company_index === 1 ? 900 : 25, currency: p.company_index === 1 ? 'inr' : 'USD', period: 'month', per_user: true, source_url: c.pages[0].url },
+        { plan: 'Business', amount: 240, currency: 'USD', period: 'year', per_user: true, source_url: c.pages[0].url },
+        { plan: 'Bad', amount: 'ten', currency: 'USD', period: 'month', per_user: true, source_url: c.pages[0].url },
+        ...(p.company_index === 2 ? [{ plan: 'Local', amount: 50, currency: 'XYZ', period: 'month', per_user: false, source_url: c.pages[0].url }] : []),
+      ],
     });
   });
   out['Check pass 1'] = await runNode('Check pass 1', pass1, out);
-  out['Pass 2 prompt'] = await runNode('Pass 2 prompt', out['Check pass 1'], out);
+  out['FX request'] = await runNode('FX request', out['Check pass 1'], out);
+  const fxAnswer = fx || { amount: 1, base: 'USD', date: '2026-12-17', rates: { INR: 90 } };
+  out['Convert prices'] = await runNode('Convert prices', [fxAnswer], out);
+  out['Pass 2 prompt'] = await runNode('Pass 2 prompt', out['Convert prices'], out);
   const facts = out['Check pass 1'][0].companies;
   const report = pass2 || {
     executive_summary: 'Acme is cheaper.',
+    market_perspective: 'Acme and Rival One sell in North America and Europe.',
     profiles: facts.map((c) => ({ name: c.name, summary: `${c.name} profile` })),
     comparison: [
       {
@@ -91,13 +104,14 @@ test('Config rejects bad payloads with invalid_request', async () => {
   await expectCode(runNode('Config', [{ body: {} }]), 'invalid_request');
 });
 
-test('Build queries makes 2 per company, 3 when features is a priority', async () => {
+test('Build queries makes 3 per company, 4 when features is a priority', async () => {
   const cfgNo = await runNode('Config', [webhookItem({ priorities: ['pricing'] })]);
-  assert.equal((await runNode('Build queries', [{}], { Config: cfgNo })).length, 6);
+  assert.equal((await runNode('Build queries', [{}], { Config: cfgNo })).length, 9);
   const cfgYes = await runNode('Config', [webhookItem()]);
   const q = await runNode('Build queries', [{}], { Config: cfgYes });
-  assert.equal(q.length, 9);
+  assert.equal(q.length, 12);
   assert.equal(q[0].q, 'Acme CRM pricing');
+  assert.equal(q[2].q, 'Acme CRM headquarters countries markets served');
 });
 
 test('Collect search picks the website first, skips social sites and caps 5 URLs', async () => {
@@ -233,4 +247,76 @@ test('Workflow wiring: every Code node error output reaches the failed callback'
   for (const n of workflow.nodes) {
     for (const m of (n.parameters.jsCode || '').matchAll(/\$\('([^']+)'\)/g)) assert.ok(names.has(m[1]), `${n.name} refers to ${m[1]}`);
   }
+});
+
+test('Config takes an optional report currency and rejects bad codes', async () => {
+  const [plain] = await runNode('Config', [webhookItem()]);
+  assert.equal(plain.currency, null);
+  const [eur] = await runNode('Config', [webhookItem({ currency: 'eur' })]);
+  assert.equal(eur.currency, 'EUR');
+  await expectCode(runNode('Config', [webhookItem({ currency: 'euro' })]), 'invalid_request');
+});
+
+test('Check pass 1 keeps sourced market details and valid price points only', async () => {
+  const out = await happyPath();
+  const [acme, rival1, rival2] = out['Check pass 1'][0].companies;
+  assert.equal(acme.market.hq_country, 'United States');
+  assert.equal(acme.market.market_scope, 'multi_region');
+  assert.deepEqual(rival2.market, { hq_country: '', regions: [], market_scope: 'unknown', source_urls: [] }, 'an invented market source drops the market');
+  assert.deepEqual(acme.price_points.map((p) => p.plan), ['Starter', 'Business'], 'a non-numeric amount is dropped');
+  assert.equal(rival1.price_points[0].currency, 'INR', 'currency codes are upper-cased');
+  assert.equal(out['Check pass 1'][0].prices_dropped, 3);
+});
+
+test('FX request uses the customer currency, or the requested one', async () => {
+  const out = await happyPath();
+  assert.deepEqual(out['FX request'][0], {
+    currency: 'USD', basis: 'customer_pricing', needed: ['INR', 'XYZ'],
+    url: 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,XYZ',
+  });
+  const eur = await happyPath({ payloadOver: { currency: 'EUR' }, fx: { base: 'EUR', date: '2026-12-17', rates: { USD: 1.25, INR: 100 } } });
+  assert.equal(eur['FX request'][0].basis, 'requested');
+  assert.deepEqual(eur['FX request'][0].needed, ['INR', 'USD', 'XYZ']);
+  const p = eur['Convert prices'][0].companies[0].price_points[0];
+  assert.deepEqual([p.amount, p.currency, p.converted_amount], [25, 'USD', 20]);
+});
+
+test('Convert prices converts to the report currency and names what it could not convert', async () => {
+  const out = await happyPath();
+  const conv = out['Convert prices'][0];
+  const [acme, rival1, rival2] = conv.companies;
+  assert.equal(acme.price_points[0].converted_amount, 25, 'already in USD');
+  assert.equal(acme.price_points[1].converted_monthly, 20, 'annual price as a monthly equivalent');
+  assert.equal(rival1.price_points[0].converted_amount, 10, '900 INR at 90 INR per USD');
+  assert.equal(rival2.price_points.find((p) => p.currency === 'XYZ').converted_amount, null);
+  assert.deepEqual(conv.pricing.unconverted, ['XYZ']);
+  assert.equal(conv.pricing.fx.rates_to_report_currency.INR, 0.011111);
+  assert.equal(conv.pricing.fx.date, '2026-12-17');
+  const prompt = out['Pass 2 prompt'][0].body;
+  assert.match(prompt.system, /report currency is USD/);
+  assert.match(prompt.messages[0].content, /Starter: USD 10\/user\/month \(original INR 900\/user\/month\)/);
+  assert.match(prompt.messages[0].content, /Market: headquarters India/);
+  assert.match(prompt.messages[0].content, /1 INR = 0.011111 USD/);
+});
+
+test('Convert prices keeps original prices when the rate service fails', async () => {
+  const out = await happyPath({ fx: { error: { message: 'getaddrinfo ENOTFOUND' } } });
+  const conv = out['Convert prices'][0];
+  assert.equal(conv.companies[1].price_points[0].converted_amount, null);
+  assert.deepEqual(conv.pricing.unconverted, ['INR', 'XYZ']);
+  assert.match(conv.pricing.fx.error, /ENOTFOUND/);
+  const r = out['Validate result'][0].result;
+  assert.ok(r.limitations.some((l) => /INR, XYZ could not be converted to USD/.test(l)));
+});
+
+test('Validate result carries markets, converted prices and the market perspective', async () => {
+  const out = await happyPath();
+  const r = out['Validate result'][0].result;
+  assert.equal(r.market_perspective, 'Acme and Rival One sell in North America and Europe.');
+  assert.deepEqual(r.markets.map((m) => [m.company, m.hq_country]), [['Acme CRM', 'United States'], ['Rival One', 'India'], ['Rival Two', '']]);
+  assert.equal(r.pricing.currency, 'USD');
+  assert.equal(r.pricing.points.length, 7);
+  assert.ok(r.pricing.points.every((p) => p.company && 'converted_amount' in p));
+  assert.ok(r.limitations.some((l) => /did not say where Rival Two is based/.test(l)));
+  assert.ok(r.limitations.some((l) => /3 price points were left out/.test(l)));
 });

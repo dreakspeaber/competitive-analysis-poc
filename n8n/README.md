@@ -61,12 +61,27 @@ The route is set in the Config node: `runtime` (default, `bedrock-runtime` Invok
 The workflow times out after 8 minutes, before the backend's 10-minute watchdog. A run that
 dies without a callback (n8n down, timeout) is failed by the watchdog with `timeout`.
 
+## Markets and currency
+
+Pass 1 also returns each company's headquarters, the regions it sells in and its list prices exactly
+as shown. `FX request` picks the report currency: the job's `currency`, else the one most of the
+customer's own prices use, else USD. `FX rates` fetches that day's European Central Bank reference
+rates from Frankfurter (no key), and `Convert prices` converts every price in code, so the model never
+does the arithmetic. Pass 2 is told to quote prices in the report currency with the original in
+brackets, and to write `market_perspective`. A currency without a rate keeps its original price and
+is named in the limitations.
+
 ## Result shape
 
 `result` in the completed event, stored in `jobs.result`:
 
 ```text
 executive_summary   string
+market_perspective  string: where each company is based and sells, and what that means for the comparison
+markets[]           company, role, hq_country, regions[], market_scope: global|multi_region|national|unknown, source_urls[]
+pricing             currency (report currency), basis: requested|customer_pricing|default,
+                    fx {provider, date, rates_to_report_currency {<code>: rate}, error}, unconverted[],
+                    points[] {company, plan, amount, currency, period, per_user, source_url, converted_amount, converted_monthly}
 profiles[]          name, role, website, summary, facts[] {dimension, claim, source_url}
 comparison[]        dimension, values {<company name>: {value, status: sourced|unavailable, source_urls[]}}
 differentiators[]   company, point, source_urls[]

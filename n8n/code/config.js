@@ -12,6 +12,9 @@ const SETTINGS = {
   maxUrlsPerCompany: 5,
   maxCharsPerPage: 8000,
   maxFactsPerDimension: 8,
+  maxPricePointsPerCompany: 20,
+  // Exchange rates: Frankfurter serves the European Central Bank's daily reference rates, no key needed.
+  fxUrl: 'https://api.frankfurter.dev/v1/latest',
 };
 const DIMENSIONS = ['pricing', 'features', 'positioning', 'target_customers', 'go_to_market'];
 
@@ -47,6 +50,15 @@ const companies = [
 const names = companies.map((c) => c.name.toLowerCase());
 if (new Set(names).size !== names.length) fail('invalid_request', 'company and competitor names must be different');
 
+// Report currency: the request's, else (decided after pass 1) the currency the customer's own prices are in.
+let currency = null;
+if (body.currency !== undefined && body.currency !== null && body.currency !== '') {
+  if (typeof body.currency !== 'string' || !/^[A-Za-z]{3}$/.test(body.currency)) {
+    fail('invalid_request', 'currency must be a 3-letter ISO 4217 code such as USD');
+  }
+  currency = body.currency.toUpperCase();
+}
+
 const priorities = [...new Set((Array.isArray(body.priorities) ? body.priorities : []).filter((p) => DIMENSIONS.includes(p)))];
 // Priorities first, then the remaining dimensions, so the report always covers all five.
 const dimensions = [...priorities, ...DIMENSIONS.filter((d) => !priorities.includes(d))];
@@ -73,6 +85,7 @@ return [{
     companies,
     priorities,
     dimensions,
+    currency,
     settings: s,
     llm,
     started_at: new Date().toISOString(),

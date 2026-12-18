@@ -49,3 +49,28 @@ def test_sparse_result_still_renders():
 
 def test_subject():
     assert reports.subject(job_with(sample_result())) == "Competitive analysis: Acme CRM vs Rival One and Rival Two"
+
+
+def test_markets_and_converted_prices_are_in_both_reports():
+    html = reports.render_html(job_with(sample_result()))
+    for text in ("Markets and regions", "Rival Two sells mainly in India", "United States", "North America, Europe", "Several regions",
+                 "Prices in USD", "1 INR = 0.011111 USD", "2026-12-17", "USD 133.33/user/year", "≈ USD 11.11/user/month",
+                 "INR 12,000/user/year", "not converted", "XYZ 50/month", "currency Acme CRM's own prices are listed in.", "Converted at 1 INR"):
+        assert text in html, text
+    text = reports.render_text(job_with(sample_result()))
+    assert "  - Rival Two, Growth: USD 133.33/user/year (≈ USD 11.11/user/month) [listed as INR 12,000/user/year]" in text
+    assert "  - Rival Two: HQ not stated; sells in not stated; scope not stated" in text
+
+
+def test_requested_currency_is_explained():
+    r = sample_result()
+    r["pricing"]["basis"] = "requested"
+    assert "USD was chosen for this report." in reports.render_html(job_with(r))
+
+
+def test_result_without_markets_or_pricing_still_renders():
+    r = sample_result()
+    for k in ("markets", "pricing", "market_perspective"):
+        del r[k]
+    html = reports.render_html(job_with(r))
+    assert "Markets and regions" not in html and "Prices in" not in html

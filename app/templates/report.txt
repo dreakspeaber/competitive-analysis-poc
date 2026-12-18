@@ -18,6 +18,30 @@ COMPARISON
 {% endfor %}
 {% endfor %}
 {% endif %}
+{% if markets or market_perspective %}
+
+MARKETS AND REGIONS
+
+{% if market_perspective %}
+{{ market_perspective }}
+
+{% endif %}
+{% for m in markets %}
+  - {{ m.get('company') }}: HQ {{ m.get('hq_country') or 'not stated' }}; sells in {{ (m.get('regions') or ['not stated']) | join(', ') }}; scope {{ market_scopes.get(m.get('market_scope'), 'Not stated') | lower }}
+{% endfor %}
+{% endif %}
+{% if pricing and pricing.rows %}
+
+PRICES IN {{ pricing.currency }}
+{% if pricing.rates %}
+Converted at {{ pricing.rates | join('; ') }}{% if pricing.fx_date %} ({{ pricing.fx_provider }}, {{ pricing.fx_date }}){% endif %}.
+{% endif %}
+
+{% for p in pricing.rows %}
+  - {{ p.company }}, {{ p.plan }}: {{ p.converted }}{% if p.monthly %} (≈ {{ p.monthly }}){% endif %}{% if not p.same_currency %} [listed as {{ p.original }}]{% endif %}
+
+{% endfor %}
+{% endif %}
 {% if differentiators %}
 
 KEY DIFFERENTIATORS

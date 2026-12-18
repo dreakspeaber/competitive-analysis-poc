@@ -158,6 +158,23 @@ def sample_result() -> dict:
         "threats": [{"text": "Rival One bundles AI features", "basis": "evidence", "source_urls": [src["Rival One"]]}],
         "recommendations": [{"priority": 1, "action": "Publish an integrations roadmap", "rationale": "Closes the main gap.", "basis": "interpretation"}],
         "sources": [{"url": u, "kind": "page", "company": n, "fetched_at": "2026-12-18T08:00:00Z", "ok": True, "status": 200} for n, u in src.items()],
+        "market_perspective": "Acme CRM and Rival One both sell across North America and Europe; Rival Two sells mainly in India.",
+        "markets": [
+            {"company": "Acme CRM", "role": "customer", "hq_country": "United States", "regions": ["North America", "Europe"], "market_scope": "multi_region", "source_urls": [src["Acme CRM"]]},
+            {"company": "Rival One", "role": "competitor", "hq_country": "Germany", "regions": ["Europe"], "market_scope": "multi_region", "source_urls": [src["Rival One"]]},
+            {"company": "Rival Two", "role": "competitor", "hq_country": "", "regions": [], "market_scope": "unknown", "source_urls": []},
+        ],
+        "pricing": {
+            "currency": "USD",
+            "basis": "customer_pricing",
+            "fx": {"provider": "Frankfurter (European Central Bank reference rates)", "date": "2026-12-17", "rates_to_report_currency": {"INR": 0.011111}, "error": None},
+            "unconverted": ["XYZ"],
+            "points": [
+                {"company": "Acme CRM", "plan": "Starter", "amount": 25, "currency": "USD", "period": "month", "per_user": True, "source_url": src["Acme CRM"], "converted_amount": 25, "converted_monthly": 25},
+                {"company": "Rival Two", "plan": "Growth", "amount": 12000, "currency": "INR", "period": "year", "per_user": True, "source_url": src["Rival Two"], "converted_amount": 133.33, "converted_monthly": 11.11},
+                {"company": "Rival Two", "plan": "Local", "amount": 50, "currency": "XYZ", "period": "month", "per_user": False, "source_url": src["Rival Two"], "converted_amount": None, "converted_monthly": None},
+            ],
+        },
         "limitations": ["Features pages could not be fetched."],
         "meta": {"model": "global.anthropic.claude-opus-5-5", "generated_at": "2026-12-18T08:05:00Z", "usage": {"input_tokens": 1, "output_tokens": 1}},
     }

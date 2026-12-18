@@ -1,7 +1,7 @@
 // Validate result: checks Claude's report, keeps only citations that point at evidence, and builds the "completed" event.
 const cfg = $('Config').first().json;
 const cleaned = $('Clean pages').first().json;
-const pass1 = $('Check pass 1').first().json;
+const pass1 = $('Convert prices').first().json;
 const res = $input.first().json;
 const NOT_FOUND = 'Not found in sources';
 
@@ -94,6 +94,16 @@ const profiles = pass1.companies.map((c) => ({
   facts: c.facts,
 }));
 
+// Where each company is based and sells, from pass 1 (already checked against the evidence).
+const markets = pass1.companies.map((c) => ({ company: c.name, role: c.role, ...c.market }));
+const missingMarket = markets.filter((m) => !m.source_urls.length).map((m) => m.company);
+
+// Prices in the report currency, converted in code from the day's reference rates.
+const pricing = {
+  ...pass1.pricing,
+  points: pass1.companies.flatMap((c) => c.price_points.map((p) => ({ company: c.name, ...p }))),
+};
+
 const differentiators = arr(report.differentiators)
   .map((d) => {
     const company = nameOf(d && d.company);
@@ -123,6 +133,11 @@ const recommendations = arr(report.recommendations)
   .sort((a, b) => a.priority - b.priority);
 
 const limitations = arr(report.limitations).map((s) => str(s, 600)).filter(Boolean);
+if (pricing.unconverted.length) {
+  limitations.push(`Prices in ${pricing.unconverted.join(', ')} could not be converted to ${pricing.currency}${pricing.fx.error ? ' (' + pricing.fx.error + ')' : ''}; they are shown in their original currency.`);
+}
+if (missingMarket.length) limitations.push(`The sources did not say where ${missingMarket.join(' and ')} is based or which markets it serves.`);
+if (pass1.prices_dropped) limitations.push(`${pass1.prices_dropped} price points were left out because they lacked a clear amount, currency or source.`);
 if (cleaned.pages_failed) limitations.push(`${cleaned.pages_failed} of ${cleaned.sources.length} pages could not be fetched or had no readable text.`);
 const dropped = pass1.facts_dropped + citationsDropped;
 if (dropped) limitations.push(`${dropped} claims or citations were removed because they did not point at a fetched page or search result.`);
@@ -130,6 +145,8 @@ if (dropped) limitations.push(`${dropped} claims or citations were removed becau
 const cited = new Set();
 for (const p of profiles) for (const f of p.facts) cited.add(f.source_url);
 for (const row of comparison) for (const v of Object.values(row.values)) v.source_urls.forEach((u) => cited.add(u));
+for (const m of markets) m.source_urls.forEach((u) => cited.add(u));
+for (const p of pricing.points) cited.add(p.source_url);
 const sources = [...cleaned.sources];
 const listed = new Set(sources.map((s) => urlKey(s.url)));
 for (const c of cleaned.companies) {
@@ -149,6 +166,9 @@ const model = res.model || pass1.model || cfg.llm.model;
 
 const result = {
   executive_summary: str(report.executive_summary, 4000),
+  market_perspective: str(report.market_perspective, 3000),
+  markets,
+  pricing,
   profiles,
   comparison,
   differentiators,

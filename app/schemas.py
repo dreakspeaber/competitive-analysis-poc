@@ -10,6 +10,8 @@ from app.models import EmailAccountStatus, EmailStatus, JobStatus
 
 Dimension = Literal["pricing", "features", "positioning", "target_customers", "go_to_market"]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+# ISO 4217 code such as USD; prices from every company are converted into it.
+Currency = Annotated[str, StringConstraints(strip_whitespace=True, to_upper=True, pattern=r"^[A-Za-z]{3}$")]
 
 
 class MeOut(BaseModel):
@@ -62,6 +64,8 @@ class JobCreate(BaseModel):
     company: CompanyIn
     competitors: list[CompanyIn] = Field(min_length=2, max_length=2)
     priorities: list[Dimension] = Field(default_factory=list, max_length=5)
+    # Report currency. Leave it out to use the currency the customer's own prices are in.
+    currency: Currency | None = None
     recipient_email: EmailStr | None = None
     send_on_complete: bool = False
 

@@ -28,6 +28,8 @@ def start(client, h, **over):
         {"recipient_email": "not-an-email"},
         {"recipient_email": "a@b.example\r\nBcc: victim@x.example"},
         {"customer_id": "someone-else"},
+        {"currency": "dollars"},
+        {"currency": "US"},
     ],
 )
 def test_bad_requests_are_rejected(client, world, over):
@@ -48,6 +50,14 @@ def test_create_triggers_n8n_with_the_contract_payload(client, world):
     assert payload["company"] == {"name": "Acme CRM", "website": "acme.example"}
     assert payload["competitors"] == [{"name": "Rival One", "website": "https://rival1.example"}, {"name": "Rival Two", "website": None}]
     assert payload["priorities"] == ["pricing", "features"]
+    assert "currency" not in payload, "no currency: n8n uses the customer's own pricing currency"
+
+
+def test_report_currency_reaches_n8n_upper_cased(client, world):
+    _, h = make_customer()
+    job = start(client, h, currency=" eur ")
+    assert job["request"]["currency"] == "EUR"
+    assert world.triggers[0][1]["currency"] == "EUR"
     assert "callback_token" not in str(job)  # never handed back to the API caller
 
 

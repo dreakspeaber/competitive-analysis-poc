@@ -30,7 +30,7 @@ def create_job(session: Session, customer: Customer, data: JobCreate, recipient:
     token = new_token()
     job = Job(
         customer_id=customer.id,
-        request=data.model_dump(mode="json", include={"company", "competitors", "priorities"}),
+        request=data.model_dump(mode="json", include={"company", "competitors", "priorities", "currency"}),
         recipient_email=recipient,
         send_on_complete=data.send_on_complete,
         callback_token_hash=hash_secret(token),

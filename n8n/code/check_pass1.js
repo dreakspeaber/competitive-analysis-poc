@@ -1,8 +1,11 @@
-// Check pass 1: reads Claude's facts and drops any fact whose source_url is not a fetched page or search result for that company.
+// Check pass 1: reads Claude's facts, market details and price points, and drops any that cite a URL that is not a fetched page or search result for that company.
 const cfg = $('Config').first().json;
 const { companies } = $('Clean pages').first().json;
 const prompts = $('Pass 1 prompts').all();
-const FACT_DIMENSIONS = ['pricing', 'features', 'positioning', 'target_customers', 'go_to_market', 'reviews'];
+const FACT_DIMENSIONS = ['pricing', 'features', 'positioning', 'target_customers', 'go_to_market', 'reviews', 'market'];
+const SCOPES = ['global', 'multi_region', 'national', 'unknown'];
+const PERIODS = ['month', 'year', 'one_time', 'unknown'];
+const text = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
 
 function fail(code, message) {
   throw new Error(`[${code}] ${message}`);
@@ -31,6 +34,7 @@ function urlKey(u) {
 
 const usage = { input_tokens: 0, output_tokens: 0 };
 let dropped = 0;
+let pricesDropped = 0;
 const out = [];
 
 $input.all().forEach((item, i) => {
@@ -59,6 +63,38 @@ $input.all().forEach((item, i) => {
     facts.push({ dimension: f.dimension, claim: f.claim.trim().slice(0, 600), source_url: url });
   }
   const unavailable = FACT_DIMENSIONS.filter((d) => !perDim[d]);
+
+  // Market: kept only with at least one valid source.
+  const m = parsed.market && typeof parsed.market === 'object' ? parsed.market : {};
+  const marketSources = [...new Set((Array.isArray(m.source_urls) ? m.source_urls : []).map((u) => allowed.get(urlKey(u))).filter(Boolean))];
+  const market = marketSources.length
+    ? {
+        hq_country: text(m.hq_country, 80),
+        regions: [...new Set((Array.isArray(m.regions) ? m.regions : []).map((r) => text(r, 80)).filter(Boolean))].slice(0, 20),
+        market_scope: SCOPES.includes(m.market_scope) ? m.market_scope : 'unknown',
+        source_urls: marketSources,
+      }
+    : { hq_country: '', regions: [], market_scope: 'unknown', source_urls: [] };
+
+  // Price points: a number, an ISO currency code and a valid source, or the price is dropped.
+  const price_points = [];
+  for (const p of Array.isArray(parsed.price_points) ? parsed.price_points : []) {
+    const url = p && allowed.get(urlKey(p.source_url));
+    const currency = p && typeof p.currency === 'string' ? p.currency.trim().toUpperCase() : '';
+    const ok = url && /^[A-Z]{3}$/.test(currency) && typeof p.amount === 'number' && Number.isFinite(p.amount) && p.amount >= 0 && text(p.plan, 80);
+    if (!ok || price_points.length >= cfg.settings.maxPricePointsPerCompany) {
+      pricesDropped += 1;
+      continue;
+    }
+    price_points.push({
+      plan: text(p.plan, 80),
+      amount: p.amount,
+      currency,
+      period: PERIODS.includes(p.period) ? p.period : 'unknown',
+      per_user: p.per_user === true,
+      source_url: url,
+    });
+  }
   out.push({
     index: c.index,
     name: c.name,
@@ -67,6 +103,8 @@ $input.all().forEach((item, i) => {
     summary: typeof parsed.summary === 'string' ? parsed.summary.trim().slice(0, 1000) : '',
     facts,
     unavailable,
+    market,
+    price_points,
   });
 });
 
@@ -74,4 +112,4 @@ if (out.length !== companies.length) fail('llm_error', `pass 1 returned ${out.le
 if (out.every((c) => c.facts.length === 0)) fail('invalid_result', 'pass 1 found no usable facts for any company');
 
 out.sort((a, b) => a.index - b.index);
-return [{ json: { companies: out, facts_dropped: dropped, usage, model: ($input.first().json || {}).model || cfg.llm.model } }];
+return [{ json: { companies: out, facts_dropped: dropped, prices_dropped: pricesDropped, usage, model: ($input.first().json || {}).model || cfg.llm.model } }];
