@@ -1,7 +1,9 @@
 // Pass 2 prompt: one Claude request that turns the checked facts into the report.
 const cfg = $('Config').first().json;
-const facts = $input.first().json;
-const DIMS = cfg.dimensions;
+const facts = $('Check pass 1').first().json;
+const { pricing } = $input.first().json;
+const DIMS = cfg.comparison_rows;
+const base = pricing.base_currency;
 const customer = facts.companies.find((c) => c.role === 'customer');
 
 const urls = { type: 'array', items: { type: 'string' } };
@@ -19,11 +21,12 @@ const SCHEMA = {
   type: 'object',
   additionalProperties: false,
   required: [
-    'executive_summary', 'profiles', 'comparison', 'differentiators', 'strengths_weaknesses',
+    'executive_summary', 'market_perspective', 'profiles', 'comparison', 'differentiators', 'strengths_weaknesses',
     'opportunities', 'threats', 'recommendations', 'limitations',
   ],
   properties: {
     executive_summary: { type: 'string' },
+    market_perspective: { type: 'string' },
     profiles: {
       type: 'array',
       items: {
@@ -99,6 +102,9 @@ const SYSTEM = [
   `You write an evidence-backed competitive analysis for ${customer.name}, compared with two competitors.`,
   'You get checked facts about each company. Each fact has a source_url. Use only these facts; do not add outside knowledge.',
   `comparison: one row per dimension in this order: ${DIMS.join(', ')}. Each row has one value per company, using the exact company names given.`,
+  'The market row gives each company\'s home country, the regions it serves and its scope, from the market facts.',
+  `market_perspective: 3 to 5 sentences on how the companies' home countries, regions and market scope affect this comparison for ${customer.name}: where they really compete, where one is regional, and where prices shown are local prices.`,
+  `Prices: compare them in ${base} only, using the converted figures given in the price table, and put the price as shown in brackets, for example "${base} 24.00 per user per month (shown as EUR 22)". Never convert currencies yourself and never compare amounts in different currencies.`,
   'A value with status "sourced" must cite at least one source_url copied exactly from the facts. When the facts do not cover a company on a dimension, use status "unavailable", value "Not found in sources" and no source_urls.',
   'differentiators: what sets each company apart, each citing source_urls. strengths_weaknesses: one entry per company.',
   `opportunities, threats and recommendations are written for ${customer.name}. Mark each one basis "evidence" when facts directly support it, citing them, or "interpretation" when it is your judgement.`,
@@ -113,9 +119,19 @@ const lines = [];
 for (const c of facts.companies) {
   lines.push(`## ${c.name} (${c.role === 'customer' ? 'customer' : 'competitor'})${c.website ? ' ' + c.website : ''}`);
   if (c.summary) lines.push(`Summary from pass 1: ${c.summary}`);
+  const m = c.market;
+  lines.push(`Market: headquarters ${m.headquarters_country}; regions ${m.regions.length ? m.regions.join(', ') : 'unknown'}; scope ${m.scope}${m.source_urls.length ? ' (source_urls: ' + m.source_urls.join(', ') + ')' : ''}`);
   for (const f of c.facts) lines.push(`- [${f.dimension}] ${f.claim} (source_url: ${f.source_url})`);
   if (c.unavailable.length) lines.push(`No evidence found for: ${c.unavailable.join(', ')}`);
   lines.push('');
+}
+
+lines.push(`## Price table in ${base} (${pricing.base_currency_reason}; fixed reference rates, ${pricing.rates.as_of})`);
+if (!pricing.plans.length) lines.push('No prices were found.');
+for (const p of pricing.plans) {
+  const shownAs = `${p.currency} ${p.amount} per ${p.unit === 'per_user' ? 'user per ' : ''}${p.period}`;
+  const conv = p.amount_in_base === null ? 'no reference rate' : `${base} ${p.amount_in_base.toFixed(2)}`;
+  lines.push(`- ${p.company}, ${p.plan}: ${conv} (shown as ${shownAs}) (source_url: ${p.source_url})`);
 }
 
 const body = {

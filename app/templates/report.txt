@@ -5,6 +5,18 @@ Generated {{ generated_at }}{% if model %} ({{ model }}){% endif %}
 EXECUTIVE SUMMARY
 
 {{ executive_summary }}
+{% if market_perspective or markets %}
+
+MARKET CONTEXT
+
+{% if market_perspective %}
+{{ market_perspective }}
+
+{% endif %}
+{% for name, m in markets %}
+  - {{ name }}: based in {{ m.get('headquarters_country') or 'unknown' }}; serves {{ (m.get('regions') or ['unknown']) | join(', ') }}; scope {{ m.get('scope') | scope }}
+{% endfor %}
+{% endif %}
 
 {% if comparison %}
 
@@ -16,6 +28,19 @@ COMPARISON
 {% set v = (row["values"] or {}).get(name) or {} %}
   - {{ name }}: {{ v.get('value') or 'Not found in sources' }}
 {% endfor %}
+{% endfor %}
+{% endif %}
+{% if plans %}
+
+PRICING IN {{ pricing.get('base_currency') }}
+
+Prices are shown in {{ pricing.get('base_currency') }} because {{ pricing.get('base_currency_reason') }}.
+{% if rates.get('per_one_unit_in_base') %}
+Fixed reference rates ({{ rates.get('as_of') }}), not live rates:{% for cur, rate in rates.get('per_one_unit_in_base').items() %} 1 {{ cur }} = {{ pricing.get('base_currency') }} {{ rate }}{% if not loop.last %};{% endif %}{% endfor %}.
+{% endif %}
+
+{% for x in plans %}
+  - {{ x.get('company') }}, {{ x.get('plan') }}: {{ money(x.get('amount_in_base'), pricing.get('base_currency')) }} {{ price_terms(x) }} (listed as {{ money(x.get('amount'), x.get('currency')) }})
 {% endfor %}
 {% endif %}
 {% if differentiators %}

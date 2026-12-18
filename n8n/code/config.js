@@ -12,6 +12,17 @@ const SETTINGS = {
   maxUrlsPerCompany: 5,
   maxCharsPerPage: 8000,
   maxFactsPerDimension: 8,
+  // Fixed reference exchange rates, units of each currency per 1 USD. No rate service is called:
+  // these are approximate 2025 averages, and the report prints them next to every converted price.
+  fx: {
+    asOf: '2025 average (approximate)',
+    perUsd: {
+      USD: 1, EUR: 0.89, GBP: 0.76, INR: 86.5, JPY: 150, CNY: 7.2, AUD: 1.55, CAD: 1.4, NZD: 1.71,
+      SGD: 1.32, HKD: 7.8, CHF: 0.83, SEK: 9.9, NOK: 10.3, DKK: 6.6, PLN: 3.77, CZK: 22.3, ILS: 3.5,
+      AED: 3.67, SAR: 3.75, BRL: 5.6, MXN: 18.9, ZAR: 18.0, KRW: 1400, IDR: 16400, PHP: 57.5,
+      MYR: 4.35, THB: 33.0, TRY: 39.0,
+    },
+  },
 };
 const DIMENSIONS = ['pricing', 'features', 'positioning', 'target_customers', 'go_to_market'];
 
@@ -50,6 +61,8 @@ if (new Set(names).size !== names.length) fail('invalid_request', 'company and c
 const priorities = [...new Set((Array.isArray(body.priorities) ? body.priorities : []).filter((p) => DIMENSIONS.includes(p)))];
 // Priorities first, then the remaining dimensions, so the report always covers all five.
 const dimensions = [...priorities, ...DIMENSIONS.filter((d) => !priorities.includes(d))];
+// The comparison opens with each company's market (home country, regions, scope), so the rest reads in context.
+const comparisonRows = ['market', ...dimensions];
 
 const s = SETTINGS;
 const llm = s.llmProvider === 'mantle'
@@ -73,6 +86,7 @@ return [{
     companies,
     priorities,
     dimensions,
+    comparison_rows: comparisonRows,
     settings: s,
     llm,
     started_at: new Date().toISOString(),

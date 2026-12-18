@@ -30,7 +30,7 @@ function errorText(e) {
 const companies = cfg.companies.map((c) => ({ ...c, snippets: [], urls: [] }));
 let failed = 0;
 let lastError = '';
-const TOPIC_ORDER = ['pricing', 'features', 'reviews'];
+const TOPIC_ORDER = ['pricing', 'features', 'headquarters', 'reviews'];
 
 results.forEach((item, i) => {
   const src = queries[i] && queries[i].json;
@@ -41,6 +41,19 @@ results.forEach((item, i) => {
     return;
   }
   const co = companies[src.company_index];
+  // Google's knowledge panel often states headquarters and founding facts; keep it as a search result.
+  const kg = j.knowledgeGraph;
+  const kgUrl = kg && normUrl(kg.descriptionLink || kg.website);
+  if (kgUrl) {
+    const attrs = Object.entries(kg.attributes || {}).map(([k, v]) => `${k}: ${v}`).join('; ');
+    co.snippets.push({
+      topic: src.topic,
+      position: 0,
+      title: String(kg.title || '').slice(0, 200),
+      snippet: [kg.type, kg.description, attrs].filter(Boolean).join(' | ').slice(0, 800),
+      url: kgUrl,
+    });
+  }
   j.organic.slice(0, cfg.settings.resultsPerQuery).forEach((r, pos) => {
     const url = normUrl(r && r.link);
     if (!url) return;

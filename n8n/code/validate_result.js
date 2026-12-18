@@ -2,6 +2,7 @@
 const cfg = $('Config').first().json;
 const cleaned = $('Clean pages').first().json;
 const pass1 = $('Check pass 1').first().json;
+const { pricing } = $('Convert prices').first().json;
 const res = $input.first().json;
 const NOT_FOUND = 'Not found in sources';
 
@@ -59,7 +60,7 @@ const nameOf = (v) => byLower.get(String(v || '').trim().toLowerCase()) || null;
 
 // comparison: every dimension, every company, keyed by company name.
 const rows = new Map(arr(report.comparison).map((r) => [r && r.dimension, r]));
-const comparison = cfg.dimensions.map((dimension) => {
+const comparison = cfg.comparison_rows.map((dimension) => {
   const values = {};
   for (const name of names) values[name] = { value: NOT_FOUND, status: 'unavailable', source_urls: [] };
   const row = rows.get(dimension);
@@ -91,6 +92,7 @@ const profiles = pass1.companies.map((c) => ({
   role: c.role,
   website: c.website,
   summary: str((llmProfiles.get(c.name) || {}).summary, 1500) || c.summary,
+  market: c.market,
   facts: c.facts,
 }));
 
@@ -123,12 +125,23 @@ const recommendations = arr(report.recommendations)
   .sort((a, b) => a.priority - b.priority);
 
 const limitations = arr(report.limitations).map((s) => str(s, 600)).filter(Boolean);
+if (pricing.plans.some((p) => p.currency !== pricing.base_currency)) {
+  limitations.push(`Prices in other currencies were converted to ${pricing.base_currency} at fixed reference rates (${pricing.rates.as_of}), not live rates. Local prices can also differ from a straight conversion.`);
+}
+if (pricing.unconverted_currencies.length) {
+  limitations.push(`No reference rate for ${pricing.unconverted_currencies.join(', ')}, so those prices are shown as listed only.`);
+}
+for (const c of pass1.companies) {
+  if (c.market.scope === 'unknown' && c.market.headquarters_country === 'unknown') limitations.push(`The sources do not say where ${c.name} is based or which markets it serves.`);
+}
 if (cleaned.pages_failed) limitations.push(`${cleaned.pages_failed} of ${cleaned.sources.length} pages could not be fetched or had no readable text.`);
 const dropped = pass1.facts_dropped + citationsDropped;
 if (dropped) limitations.push(`${dropped} claims or citations were removed because they did not point at a fetched page or search result.`);
 
 const cited = new Set();
 for (const p of profiles) for (const f of p.facts) cited.add(f.source_url);
+for (const p of profiles) p.market.source_urls.forEach((u) => cited.add(u));
+for (const p of pricing.plans) cited.add(p.source_url);
 for (const row of comparison) for (const v of Object.values(row.values)) v.source_urls.forEach((u) => cited.add(u));
 const sources = [...cleaned.sources];
 const listed = new Set(sources.map((s) => urlKey(s.url)));
@@ -149,7 +162,9 @@ const model = res.model || pass1.model || cfg.llm.model;
 
 const result = {
   executive_summary: str(report.executive_summary, 4000),
+  market_perspective: str(report.market_perspective, 3000),
   profiles,
+  pricing,
   comparison,
   differentiators,
   strengths_weaknesses,
@@ -164,6 +179,7 @@ const result = {
     started_at: cfg.started_at,
     priorities: cfg.priorities,
     dimensions: cfg.dimensions,
+    base_currency: pricing.base_currency,
     usage,
   },
 };

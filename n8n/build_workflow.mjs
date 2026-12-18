@@ -153,6 +153,7 @@ const nodes = [
   codeNode('Pass 1 prompts', 'pass1_prompts'),
   llmNode('LLM pass 1', "={{ $('Config').first().json.settings.pass1.timeoutMs }}"),
   codeNode('Check pass 1', 'check_pass1'),
+  codeNode('Convert prices', 'convert_prices'),
   codeNode('Pass 2 prompt', 'pass2_prompt'),
   llmNode('LLM pass 2', "={{ $('Config').first().json.settings.pass2.timeoutMs }}"),
   codeNode('Validate result', 'validate_result'),
@@ -167,7 +168,7 @@ for (const n of nodes) if (n.onError === undefined) delete n.onError;
 
 const chain = [
   'Webhook', 'Respond 202', 'Config', 'Callback: running', 'Build queries', 'Serper search', 'Collect search',
-  'URL list', 'Fetch pages', 'Clean pages', 'Pass 1 prompts', 'LLM pass 1', 'Check pass 1', 'Pass 2 prompt',
+  'URL list', 'Fetch pages', 'Clean pages', 'Pass 1 prompts', 'LLM pass 1', 'Check pass 1', 'Convert prices', 'Pass 2 prompt',
   'LLM pass 2', 'Validate result', 'Callback: completed',
 ];
 const link = (node) => ({ node, type: 'main', index: 0 });

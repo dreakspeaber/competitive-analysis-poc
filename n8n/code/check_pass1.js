@@ -2,7 +2,8 @@
 const cfg = $('Config').first().json;
 const { companies } = $('Clean pages').first().json;
 const prompts = $('Pass 1 prompts').all();
-const FACT_DIMENSIONS = ['pricing', 'features', 'positioning', 'target_customers', 'go_to_market', 'reviews'];
+const FACT_DIMENSIONS = ['market', 'pricing', 'features', 'positioning', 'target_customers', 'go_to_market', 'reviews'];
+const SCOPES = ['global', 'multi_region', 'single_country', 'unknown'];
 
 function fail(code, message) {
   throw new Error(`[${code}] ${message}`);
@@ -59,12 +60,48 @@ $input.all().forEach((item, i) => {
     facts.push({ dimension: f.dimension, claim: f.claim.trim().slice(0, 600), source_url: url });
   }
   const unavailable = FACT_DIMENSIONS.filter((d) => !perDim[d]);
+
+  // Market: kept only with at least one citation that points at the evidence.
+  const m = parsed.market && typeof parsed.market === 'object' ? parsed.market : {};
+  const marketUrls = [...new Set((Array.isArray(m.source_urls) ? m.source_urls : []).map((u) => allowed.get(urlKey(u))).filter(Boolean))];
+  const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  const market = marketUrls.length
+    ? {
+        headquarters_country: text(m.headquarters_country, 80) || 'unknown',
+        regions: (Array.isArray(m.regions) ? m.regions : []).map((r) => text(r, 80)).filter(Boolean).slice(0, 12),
+        scope: SCOPES.includes(m.scope) ? m.scope : 'unknown',
+        source_urls: marketUrls,
+      }
+    : { headquarters_country: 'unknown', regions: [], scope: 'unknown', source_urls: [] };
+
+  // Prices: one per plan as shown on the page, with a citation and an ISO currency code.
+  const prices = [];
+  for (const pr of Array.isArray(parsed.prices) ? parsed.prices : []) {
+    const url = pr && allowed.get(urlKey(pr.source_url));
+    const currency = pr && typeof pr.currency === 'string' ? pr.currency.trim().toUpperCase() : '';
+    const ok = pr && url && /^[A-Z]{3}$/.test(currency) && typeof pr.amount === 'number' && Number.isFinite(pr.amount) && pr.amount >= 0 && text(pr.plan, 80);
+    if (!ok) {
+      dropped += 1;
+      continue;
+    }
+    prices.push({
+      plan: text(pr.plan, 80),
+      amount: pr.amount,
+      currency,
+      period: ['month', 'year', 'one_time'].includes(pr.period) ? pr.period : 'month',
+      unit: pr.unit === 'flat' ? 'flat' : 'per_user',
+      source_url: url,
+    });
+  }
+
   out.push({
     index: c.index,
     name: c.name,
     role: c.role,
     website: c.website,
     summary: typeof parsed.summary === 'string' ? parsed.summary.trim().slice(0, 1000) : '',
+    market,
+    prices: prices.slice(0, 12),
     facts,
     unavailable,
   });

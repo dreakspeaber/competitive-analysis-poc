@@ -23,6 +23,26 @@
   <p style="margin:0;white-space:pre-line;">{{ executive_summary }}</p>
 </td></tr>
 
+{% if market_perspective or markets %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Market context</h2>
+  {% if market_perspective %}<p style="margin:0 0 8px;white-space:pre-line;">{{ market_perspective }}</p>{% endif %}
+  {% if markets %}
+  <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+    <tr style="background:#f9fafb;"><th align="left" style="border:1px solid #e5e7eb;">Company</th><th align="left" style="border:1px solid #e5e7eb;">Based in</th><th align="left" style="border:1px solid #e5e7eb;">Serves</th><th align="left" style="border:1px solid #e5e7eb;">Market scope</th></tr>
+    {% for name, m in markets %}
+    <tr>
+      <th align="left" valign="top" style="border:1px solid #e5e7eb;">{{ name }}</th>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ m.get('headquarters_country') or 'unknown' }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ (m.get('regions') or ['unknown']) | join(', ') }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ m.get('scope') | scope }}{{ cites(m.get('source_urls') or []) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</td></tr>
+{% endif %}
+
 {% if comparison %}
 <tr><td style="padding:16px 32px;">
   <h2 style="margin:0 0 8px;font-size:17px;">Side-by-side comparison</h2>
@@ -40,6 +60,25 @@
         {{ v.get('value') or 'Not found in sources' }}{{ cites(v.get('source_urls') or []) }}
       </td>
       {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</td></tr>
+{% endif %}
+
+{% if plans %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Pricing in {{ pricing.get('base_currency') }}</h2>
+  <p style="margin:0 0 8px;font-size:12px;color:#4b5563;">Prices are shown in {{ pricing.get('base_currency') }} because {{ pricing.get('base_currency_reason') }}.{% if rates.get('per_one_unit_in_base') %} Converted at fixed reference rates ({{ rates.get('as_of') }}), not live rates:{% for cur, rate in rates.get('per_one_unit_in_base').items() %} 1 {{ cur }} = {{ pricing.get('base_currency') }} {{ rate }}{% if not loop.last %};{% endif %}{% endfor %}.{% endif %}</p>
+  <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+    <tr style="background:#f9fafb;"><th align="left" style="border:1px solid #e5e7eb;">Company</th><th align="left" style="border:1px solid #e5e7eb;">Plan</th><th align="left" style="border:1px solid #e5e7eb;">Price in {{ pricing.get('base_currency') }}</th><th align="left" style="border:1px solid #e5e7eb;">Per month</th><th align="left" style="border:1px solid #e5e7eb;">As listed</th></tr>
+    {% for x in plans %}
+    <tr>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ x.get('company') }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ x.get('plan') }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ money(x.get('amount_in_base'), pricing.get('base_currency')) }} {{ price_terms(x) }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{{ money(x.get('monthly_in_base'), pricing.get('base_currency')) }}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;color:#4b5563;">{{ money(x.get('amount'), x.get('currency')) }} {{ price_terms(x) }}{{ cites([x.get('source_url')]) }}</td>
     </tr>
     {% endfor %}
   </table>

@@ -45,10 +45,11 @@ holds no values (`tests/test_workflow_export.py` checks this).
 | 1 | Webhook, Respond 202 | Header Auth, answers `202 {"accepted": true, "execution_id"}` at once | n8n answers 403 |
 | 2 | Config | Validates the payload; holds region, model and limits | `invalid_request` |
 | 3 | Callback: running | `{"event": "running"}` to the backend | stops after 3 tries |
-| 4 | Build queries, Serper search | `<name> pricing`, `<name> reviews` (+ `features` if prioritised) | |
+| 4 | Build queries, Serper search | `<name> pricing`, `<name> reviews`, `<name> headquarters` (+ `features` if prioritised) | |
 | 5 | Collect search, URL list | Website first, then the company's own pages, then others; 5 per company | `research_failed` if every search failed |
 | 6 | Fetch pages, Clean pages | 15 s per page, 3 at a time; HTML to text, 8,000 characters each | `research_failed` if nothing usable |
-| 7 | Pass 1 prompts, LLM pass 1, Check pass 1 | Claude extracts facts per company (3 in parallel); facts citing any URL outside the evidence are dropped | `llm_error`, `invalid_result` |
+| 7 | Pass 1 prompts, LLM pass 1, Check pass 1 | Claude extracts facts, the home country, regions and market scope, and every list price as shown, per company (3 in parallel); facts citing any URL outside the evidence are dropped | `llm_error`, `invalid_result` |
+| 7b | Convert prices | Puts every price into the customer's currency at the fixed reference rates in Config (no rate service is called) | |
 | 8 | Pass 2 prompt, LLM pass 2, Validate result | Claude writes the report; citations are checked again and unsupported values become `unavailable` | `llm_error`, `invalid_result` |
 | 9 | Callback: completed | `{"event": "completed", "execution_id", "model", "result"}` | stops after 3 tries |
 | - | Failure, Callback: failed | Any Code node's error output: `{"event": "failed", "error_code", "error_message"}` | |
@@ -67,13 +68,25 @@ dies without a callback (n8n down, timeout) is failed by the watchdog with `time
 
 ```text
 executive_summary   string
-profiles[]          name, role, website, summary, facts[] {dimension, claim, source_url}
-comparison[]        dimension, values {<company name>: {value, status: sourced|unavailable, source_urls[]}}
+market_perspective  string: how home countries, regions and market scope affect the comparison
+profiles[]          name, role, website, summary, market {headquarters_country, regions[], scope, source_urls[]},
+                    facts[] {dimension, claim, source_url}
+pricing             base_currency, base_currency_reason, rates {as_of, per_one_unit_in_base {CUR: rate}, note},
+                    plans[] {company, plan, amount, currency, period, unit, amount_in_base, monthly_in_base, source_url},
+                    unconverted_currencies[]
+comparison[]        dimension (market first), values {<company name>: {value, status: sourced|unavailable, source_urls[]}}
 differentiators[]   company, point, source_urls[]
 strengths_weaknesses[]  company, strengths[], weaknesses[]
 opportunities[], threats[]  text, basis: evidence|interpretation, source_urls[]
 recommendations[]   priority, action, rationale, basis
 sources[]           url, kind: page|search_result, company, fetched_at, ok, status
 limitations[]       string
-meta                model, generated_at, started_at, priorities, dimensions, usage {input_tokens, output_tokens}
+meta                model, generated_at, started_at, priorities, dimensions, base_currency, usage {input_tokens, output_tokens}
 ```
+
+## Currency
+
+Prices are compared in the customer's currency: the one its own prices are listed in, else its home
+country's, else USD. Other currencies are converted in the Convert prices node at the fixed reference
+rates in the Config node (`settings.fx`, approximate 2025 averages). No rate service is called, and
+the report prints the rates it used next to the pricing table.

@@ -31,12 +31,31 @@ async function happyPath({ pass2 } = {}) {
   );
   out['Clean pages'] = await runNode('Clean pages', fetched, out);
   out['Pass 1 prompts'] = await runNode('Pass 1 prompts', out['Clean pages'], out);
+  const PRICES = [
+    [{ plan: 'Lite', amount: 14, currency: 'usd', period: 'month', unit: 'per_user' }],
+    [{ plan: 'Pro', amount: 2400, currency: 'INR', period: 'month', unit: 'per_user' }],
+    [
+      { plan: 'Team', amount: 240, currency: 'EUR', period: 'year', unit: 'flat' },
+      { plan: 'Odd', amount: 5, currency: 'XYZ', period: 'month', unit: 'flat' },
+    ],
+  ];
+  const MARKETS = [
+    { headquarters_country: 'United States', regions: ['North America', 'Europe'], scope: 'global' },
+    { headquarters_country: 'India', regions: ['India'], scope: 'single_country' },
+    { headquarters_country: 'Germany', regions: ['Europe'], scope: 'multi_region' },
+  ];
   const pass1 = out['Pass 1 prompts'].map((p) => {
     const c = out['Clean pages'][0].companies[p.company_index];
+    const page = c.pages[0].url;
     return claude({
       summary: `${c.name} sells software.`,
+      market: { ...MARKETS[p.company_index], source_urls: [page] },
+      prices: [
+        ...PRICES[p.company_index].map((x) => ({ ...x, source_url: page })),
+        { plan: 'Fake', amount: 1, currency: 'USD', period: 'month', unit: 'flat', source_url: 'https://made-up.example/' },
+      ],
       facts: [
-        { dimension: 'pricing', claim: `${c.name} starts at $25 per user per month`, source_url: c.pages[0].url },
+        { dimension: 'pricing', claim: `${c.name} starts at $25 per user per month`, source_url: page },
         { dimension: 'features', claim: 'Has an API', source_url: c.snippets[0].url },
         { dimension: 'pricing', claim: 'Invented fact', source_url: 'https://made-up.example/' },
       ],
@@ -44,12 +63,18 @@ async function happyPath({ pass2 } = {}) {
     });
   });
   out['Check pass 1'] = await runNode('Check pass 1', pass1, out);
-  out['Pass 2 prompt'] = await runNode('Pass 2 prompt', out['Check pass 1'], out);
+  out['Convert prices'] = await runNode('Convert prices', out['Check pass 1'], out);
+  out['Pass 2 prompt'] = await runNode('Pass 2 prompt', out['Convert prices'], out);
   const facts = out['Check pass 1'][0].companies;
   const report = pass2 || {
     executive_summary: 'Acme is cheaper.',
+    market_perspective: 'Acme and Rival Two sell in Europe; Rival One sells in India only.',
     profiles: facts.map((c) => ({ name: c.name, summary: `${c.name} profile` })),
     comparison: [
+      {
+        dimension: 'market',
+        values: [{ company: 'Acme CRM', value: 'United States, global', status: 'sourced', source_urls: [facts[0].facts[0].source_url] }],
+      },
       {
         dimension: 'pricing',
         values: [
@@ -91,13 +116,14 @@ test('Config rejects bad payloads with invalid_request', async () => {
   await expectCode(runNode('Config', [{ body: {} }]), 'invalid_request');
 });
 
-test('Build queries makes 2 per company, 3 when features is a priority', async () => {
+test('Build queries makes 3 per company, 4 when features is a priority', async () => {
   const cfgNo = await runNode('Config', [webhookItem({ priorities: ['pricing'] })]);
-  assert.equal((await runNode('Build queries', [{}], { Config: cfgNo })).length, 6);
+  assert.equal((await runNode('Build queries', [{}], { Config: cfgNo })).length, 9);
   const cfgYes = await runNode('Config', [webhookItem()]);
   const q = await runNode('Build queries', [{}], { Config: cfgYes });
-  assert.equal(q.length, 9);
+  assert.equal(q.length, 12);
   assert.equal(q[0].q, 'Acme CRM pricing');
+  assert.ok(q.some((x) => x.q === 'Rival Two headquarters'));
 });
 
 test('Collect search picks the website first, skips social sites and caps 5 URLs', async () => {
@@ -166,7 +192,7 @@ test('Pass 1 prompts build one structured-output request per company', async () 
 test('Check pass 1 drops facts that cite URLs outside the evidence', async () => {
   const out = await happyPath();
   const checked = out['Check pass 1'][0];
-  assert.equal(checked.facts_dropped, 3, 'one invented fact per company');
+  assert.equal(checked.facts_dropped, 6, 'one invented fact and one invented price per company');
   assert.ok(checked.companies.every((c) => c.facts.every((f) => !f.source_url.includes('made-up'))));
   assert.deepEqual(checked.usage, { input_tokens: 3000, output_tokens: 600 });
 });
@@ -190,8 +216,16 @@ test('Validate result builds the completed event with checked citations', async 
   assert.equal(event.execution_id, '4242');
   assert.equal(event.model, 'claude-opus-5-5');
   const r = event.result;
-  assert.deepEqual(r.comparison.map((row) => row.dimension), ['pricing', 'features', 'positioning', 'target_customers', 'go_to_market']);
-  const pricing = r.comparison[0].values;
+  assert.deepEqual(r.comparison.map((row) => row.dimension), ['market', 'pricing', 'features', 'positioning', 'target_customers', 'go_to_market']);
+  assert.equal(r.comparison[0].values['Acme CRM'].status, 'sourced');
+  assert.equal(r.market_perspective, 'Acme and Rival Two sell in Europe; Rival One sells in India only.');
+  assert.deepEqual(r.profiles.map((p) => p.market.scope), ['global', 'single_country', 'multi_region']);
+  assert.equal(r.pricing.base_currency, 'USD');
+  assert.equal(r.meta.base_currency, 'USD');
+  assert.ok(r.limitations.some((l) => /fixed reference rates/.test(l)));
+  assert.ok(r.limitations.some((l) => /No reference rate for XYZ/.test(l)));
+  assert.ok(r.sources.some((s) => s.url === r.pricing.plans[0].source_url));
+  const pricing = r.comparison[1].values;
   assert.deepEqual(Object.keys(pricing), ['Acme CRM', 'Rival One', 'Rival Two']);
   assert.equal(pricing['Acme CRM'].status, 'sourced');
   assert.equal(pricing['Rival One'].status, 'unavailable', 'an invented citation turns the value into unavailable');
@@ -203,6 +237,47 @@ test('Validate result builds the completed event with checked citations', async 
   assert.ok(r.limitations.some((l) => /could not be fetched/.test(l)));
   assert.ok(r.limitations.some((l) => /removed/.test(l)));
   assert.deepEqual(r.meta.usage, { input_tokens: 4000, output_tokens: 800 });
+});
+
+test('Convert prices uses the customer currency and fixed reference rates', async () => {
+  const out = await happyPath();
+  const { pricing } = out['Convert prices'][0];
+  assert.equal(pricing.base_currency, 'USD');
+  assert.match(pricing.base_currency_reason, /Acme CRM lists its prices in USD/);
+  const byPlan = Object.fromEntries(pricing.plans.map((p) => [p.plan, p]));
+  assert.equal(byPlan.Lite.amount_in_base, 14);
+  assert.equal(byPlan.Pro.amount_in_base, 27.75, 'INR 2400 at 86.5 per USD');
+  assert.equal(byPlan.Team.amount_in_base, 269.66, 'EUR 240 at 0.89 per USD');
+  assert.equal(byPlan.Team.monthly_in_base, 22.47, 'a yearly price is also given per month');
+  assert.equal(byPlan.Odd.amount_in_base, null);
+  assert.deepEqual(pricing.unconverted_currencies, ['XYZ']);
+  assert.ok(!('Fake' in byPlan), 'a price citing a URL outside the evidence is dropped');
+  assert.equal(pricing.rates.per_one_unit_in_base.INR, Number((1 / 86.5).toPrecision(6)));
+});
+
+test('Convert prices falls back to the home country, then USD', async () => {
+  const out = await happyPath();
+  const checked = structuredClone(out['Check pass 1']);
+  const acme = checked[0].companies[0];
+  acme.prices = [];
+  acme.market.headquarters_country = 'India';
+  let [{ pricing }] = await runNode('Convert prices', checked, out);
+  assert.equal(pricing.base_currency, 'INR');
+  assert.equal(pricing.plans.find((p) => p.plan === 'Pro').amount_in_base, 2400);
+  acme.market.headquarters_country = 'unknown';
+  [{ pricing }] = await runNode('Convert prices', checked, out);
+  assert.equal(pricing.base_currency, 'USD');
+});
+
+test('Pass 2 prompt gives Claude the converted price table and the market row', async () => {
+  const out = await happyPath();
+  const [p] = out['Pass 2 prompt'];
+  const user = p.body.messages[0].content;
+  assert.match(user, /Price table in USD/);
+  assert.match(user, /Rival One, Pro: USD 27\.75 \(shown as INR 2400 per user per month\)/);
+  assert.match(user, /Market: headquarters India; regions India; scope single_country/);
+  assert.equal(p.body.output_config.format.schema.properties.comparison.items.properties.dimension.enum[0], 'market');
+  assert.match(p.body.system, /Never convert currencies yourself/);
 });
 
 test('Validate result rejects an empty report with invalid_result', async () => {
