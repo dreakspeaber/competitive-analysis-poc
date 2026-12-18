@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competitive Analysis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sign in / sign up -->
+  <main id="auth-view" class="auth" hidden>
+    <div class="auth-card">
+      <h1>Competitive Analysis</h1>
+      <p class="muted" id="auth-subtitle">Sign in to your customer account.</p>
+      <form id="auth-form" autocomplete="on">
+        <label>Customer name
+          <input name="name" required maxlength="100" autocomplete="username" autofocus>
+        </label>
+        <label>Password
+          <input name="password" type="password" required minlength="1" maxlength="128" autocomplete="current-password">
+        </label>
+        <p class="error" id="auth-error" role="alert" hidden></p>
+        <button type="submit" class="primary" id="auth-submit">Sign in</button>
+      </form>
+      <p class="switch"><span id="auth-switch-text">New here?</span>
+        <button type="button" class="link" id="auth-switch">Create an account</button></p>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="dash-view" hidden>
+    <header class="topbar">
+      <strong>Competitive Analysis</strong>
+      <span class="spacer"></span>
+      <span class="muted" id="who"></span>
+      <button type="button" id="logout">Log out</button>
+    </header>
+
+    <main class="dash">
+      <section class="col">
+        <div class="card" id="gmail-card">
+          <h2>Gmail</h2>
+          <div id="gmail-body"><p class="muted">Loading…</p></div>
+        </div>
+
+        <form class="card" id="job-form">
+          <h2>New analysis</h2>
+          <fieldset>
+            <legend>Your company</legend>
+            <div class="pair">
+              <input name="company_name" placeholder="Name" required maxlength="100">
+              <input name="company_website" placeholder="Website (optional)" maxlength="200">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Competitors</legend>
+            <div class="pair">
+              <input name="c1_name" placeholder="Competitor 1" required maxlength="100">
+              <input name="c1_website" placeholder="Website (optional)" maxlength="200">
+            </div>
+            <div class="pair">
+              <input name="c2_name" placeholder="Competitor 2" required maxlength="100">
+              <input name="c2_website" placeholder="Website (optional)" maxlength="200">
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Focus on</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="priorities" value="pricing"> Pricing</label>
+              <label><input type="checkbox" name="priorities" value="features"> Features</label>
+              <label><input type="checkbox" name="priorities" value="positioning"> Positioning</label>
+              <label><input type="checkbox" name="priorities" value="target_customers"> Target customers</label>
+              <label><input type="checkbox" name="priorities" value="go_to_market"> Go-to-market</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>When it's ready</legend>
+            <label class="inline"><input type="checkbox" name="send_on_complete"> Email the report automatically</label>
+            <input name="recipient_email" type="email" placeholder="To (default: your connected Gmail)" maxlength="254">
+            <p class="hint" id="autosend-hint" hidden>Connect Gmail first to send automatically.</p>
+          </fieldset>
+          <p class="error" id="job-error" role="alert" hidden></p>
+          <button type="submit" class="primary">Start analysis</button>
+        </form>
+      </section>
+
+      <section class="col wide">
+        <div class="card">
+          <div class="card-head">
+            <h2>Jobs</h2>
+            <span class="muted small" id="poll-note"></span>
+          </div>
+          <ul class="jobs" id="jobs"><li class="muted">Loading…</li></ul>
+        </div>
+
+        <div class="card" id="detail" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

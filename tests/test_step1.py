@@ -16,6 +16,15 @@ def _signup_and_login(client, name: str, password: str = "correct-horse-battery"
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 
+def test_web_ui_is_served():
+    with TestClient(app) as client:
+        r = client.get("/", follow_redirects=False)
+        assert r.status_code == 307 and r.headers["location"] == "/ui/"
+        page = client.get("/ui/")
+        assert page.status_code == 200 and 'src="app.js"' in page.text
+        assert client.get("/ui/app.js").status_code == 200
+
+
 def test_me_requires_a_valid_token():
     with TestClient(app) as client:
         assert client.get("/me").status_code == 401

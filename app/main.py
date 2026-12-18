@@ -2,8 +2,11 @@ import asyncio
 import contextlib
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app.config import settings
@@ -31,6 +34,13 @@ app.include_router(me.router)
 app.include_router(oauth.router)
 app.include_router(jobs.router)
 app.include_router(internal.router)
+# The web UI: plain HTML and JS that call the API above with the bearer token.
+app.mount("/ui", StaticFiles(directory=Path(__file__).parent / "static", html=True), name="ui")
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    return RedirectResponse("/ui/")
 
 
 @app.get("/health", tags=["health"])

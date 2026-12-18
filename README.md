@@ -16,6 +16,11 @@ python -m scripts.seed_customers   # prints Customer A and B passwords once
 fastapi dev app/main.py     # http://localhost:8000/docs
 ```
 
+Open http://localhost:8000/ for the web UI: create an account or sign in, connect Gmail, start an analysis,
+watch its status update live, read the report, and email it to as many recipients as you add.
+To try it without Serper or Bedrock, run `python -m scripts.fake_n8n --port 5679` and start the app with
+`N8N_WEBHOOK_URL=http://localhost:5679/webhook/competitive-analysis CALLBACK_BASE_URL=http://localhost:8000`.
+
 Run the tests with `pytest`, and the n8n Code node tests with `node --test n8n/tests/*.test.mjs`.
 
 The n8n workflow, its Docker Compose file and its setup script are described in [n8n/README.md](n8n/README.md).
@@ -43,7 +48,7 @@ only their SHA-256 hash is stored, and passwords are stored as salted scrypt. A 
 | `POST /jobs/{id}/send` | Emails the report from the connected Gmail; optional `recipient_email` |
 | `POST /internal/n8n/jobs/{id}/events` | n8n's `running`, `completed` and `failed` callbacks (`X-N8N-Secret` + the job's `X-Callback-Token`) |
 
-Code layout: `app/routers/` holds the HTTP layer, and `app/services/` holds the integrations: `google_oauth.py`, `gmail.py`,
+Code layout: `app/static/` holds the web UI (plain HTML, CSS and JS), `app/routers/` holds the HTTP layer, and `app/services/` holds the integrations: `google_oauth.py`, `gmail.py`,
 `n8n.py`, `reports.py`, `mailer.py`, `jobs.py` and `watchdog.py`. `app/templates/` holds the report templates.
 
 ## User flow
