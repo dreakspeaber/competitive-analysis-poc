@@ -26,6 +26,11 @@ class Settings(BaseSettings):
 
     callback_token_ttl_minutes: int = 30
     stale_job_minutes: int = 10
+    oauth_state_ttl_minutes: int = 10
+    # How often the watchdog fails stale jobs and stuck emails. 0 turns the loop off (tests).
+    watchdog_interval_seconds: int = 60
+    # First wait before retrying a Gmail 429/5xx; doubles each try.
+    gmail_retry_base_seconds: float = 1.0
 
 
 settings = Settings()

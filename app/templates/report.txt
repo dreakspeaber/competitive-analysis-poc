@@ -1,0 +1,75 @@
+{{ title }}
+Generated {{ generated_at }}{% if model %} ({{ model }}){% endif %}
+
+
+EXECUTIVE SUMMARY
+
+{{ executive_summary }}
+
+{% if comparison %}
+
+COMPARISON
+{% for row in comparison %}
+
+{{ row.dimension | dimension }}
+{% for name in companies %}
+{% set v = (row["values"] or {}).get(name) or {} %}
+  - {{ name }}: {{ v.get('value') or 'Not found in sources' }}
+{% endfor %}
+{% endfor %}
+{% endif %}
+{% if differentiators %}
+
+KEY DIFFERENTIATORS
+
+{% for d in differentiators %}
+  - {{ d.get('company') }}: {{ d.get('point') }}
+{% endfor %}
+{% endif %}
+{% if strengths_weaknesses %}
+
+STRENGTHS AND WEAKNESSES
+{% for e in strengths_weaknesses %}
+
+{{ e.get('company') }}
+  Strengths: {{ (e.get('strengths') or ['None identified']) | join('; ') }}
+  Weaknesses: {{ (e.get('weaknesses') or ['None identified']) | join('; ') }}
+{% endfor %}
+{% endif %}
+{% for heading, items in [('OPPORTUNITIES', opportunities), ('THREATS', threats)] if items %}
+
+{{ heading }}
+
+{% for x in items %}
+  - {{ x.get('text') }}{% if x.get('basis') == 'interpretation' %} (interpretation){% endif %}
+
+{% endfor %}
+{% endfor %}
+{% if recommendations %}
+
+RECOMMENDATIONS FOR {{ company | upper }}
+
+{% for r in recommendations %}
+  {{ loop.index }}. {{ r.get('action') }}
+     {{ r.get('rationale') }}
+{% endfor %}
+{% endif %}
+{% if limitations %}
+
+LIMITATIONS
+
+{% for l in limitations %}
+  - {{ l }}
+{% endfor %}
+{% endif %}
+{% if sources %}
+
+SOURCES
+
+{% for s in sources %}
+  [{{ loop.index }}] {{ s.url }}
+{% endfor %}
+{% endif %}
+
+--
+Automated analysis from public web sources. Check important facts before acting on them.

@@ -20,11 +20,66 @@ Run the tests with `pytest`, and the n8n Code node tests with `node --test n8n/t
 
 The n8n workflow, its Docker Compose file and its setup script are described in [n8n/README.md](n8n/README.md).
 
+## API
+
+Every call except the OAuth callback and the n8n callback needs `X-API-Key`. A customer only ever sees its own jobs.
+
+| Method and path | Does |
+|---|---|
+| `GET /me` | Who the key belongs to, and the connected sender address |
+| `POST /oauth/google/start` | Returns Google's consent URL (PKCE, `gmail.send` + email only, valid 10 minutes) |
+| `GET /oauth/google/callback` | Google redirects the browser here; stores the encrypted refresh token |
+| `GET /me/email-account` | The connected Gmail account and its status (`active`, `revoked`, `error`) |
+| `DELETE /me/email-account` | Revokes the grant at Google and stops sending |
+| `POST /jobs` | Starts an analysis: `company`, two `competitors`, optional `priorities`, `recipient_email`, `send_on_complete` |
+| `GET /jobs`, `GET /jobs/{id}` | Status (`queued`, `running`, `completed`, `failed`), errors and email attempts |
+| `GET /jobs/{id}/result` | The raw result JSON |
+| `GET /jobs/{id}/report?format=html\|text` | The report exactly as it is emailed |
+| `POST /jobs/{id}/send` | Emails the report from the connected Gmail; optional `recipient_email` |
+| `POST /internal/n8n/jobs/{id}/events` | n8n's `running`, `completed` and `failed` callbacks (`X-N8N-Secret` + the job's `X-Callback-Token`) |
+
+Code layout: `app/routers/` holds the HTTP layer, and `app/services/` holds the integrations: `google_oauth.py`, `gmail.py`,
+`n8n.py`, `reports.py`, `mailer.py`, `jobs.py` and `watchdog.py`. `app/templates/` holds the report templates.
+
+## User flow
+
+```bash
+H="X-API-Key: <Customer A key>"
+# 1. Connect Gmail: open the returned URL in a browser signed in to the sending account
+curl -s -X POST localhost:8000/oauth/google/start -H "$H"
+curl -s localhost:8000/me -H "$H"                       # sender_email is now set
+# 2. Start a job
+curl -s -X POST localhost:8000/jobs -H "$H" -H 'Content-Type: application/json' -d '{
+  "company": {"name": "Notion", "website": "notion.so"},
+  "competitors": [{"name": "Coda"}, {"name": "Confluence"}],
+  "priorities": ["pricing", "features"],
+  "recipient_email": "you@example.com", "send_on_complete": true}'
+# 3. Poll until completed; the email goes out by itself, or send it again with POST /jobs/{id}/send
+curl -s localhost:8000/jobs/<id> -H "$H"
+```
+
+Google Cloud setup: the OAuth client must list `GOOGLE_REDIRECT_URI` as an authorized redirect URI, the Gmail API
+must be enabled, and while the consent screen is in Testing, each sending account must be added as a test user.
+
+### Without the Serper and Bedrock keys
+
+`scripts/fake_n8n.py` follows the workflow's contract and returns a sample report, so every flow can be demoed locally:
+
+```bash
+python -m scripts.fake_n8n --port 5679
+N8N_WEBHOOK_URL=http://127.0.0.1:5679/webhook/competitive-analysis CALLBACK_BASE_URL=http://127.0.0.1:8000 fastapi dev app/main.py
+```
+
+A company name containing "fail" makes it send a `failed` event instead.
+
 ## Status
 
 - [x] Step 1: settings, SQLite through SQLModel, tables, API-key auth, `GET /me`, `GET /health`
-- [ ] Step 2: Gmail OAuth connect
-- [ ] Step 3: jobs and the n8n trigger and callback
-- [ ] Step 4: report templates
-- [ ] Step 5: Gmail sending and watchdog
+- [x] Step 2: Gmail OAuth connect (PKCE, one-time state, scope check, encrypted refresh token, disconnect with revoke)
+- [x] Step 3: jobs, the n8n trigger and the authenticated callbacks
+- [x] Step 4: report templates (email-safe HTML and plain text, escaped model output, http(s)-only links)
+- [x] Step 5: Gmail sending (retries on 429/5xx, revoked grants detected) and the watchdog (stale jobs and stuck emails)
 - [x] Step 6: n8n research and LLM workflow (built and unit-tested; end-to-end run pending the API keys)
+
+Not yet run against live services: a real Gmail send, which needs one consent in a browser, and a real n8n run, which needs
+`SERPER_API_KEY` and `AWS_BEARER_TOKEN_BEDROCK`.

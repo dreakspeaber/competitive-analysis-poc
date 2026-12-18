@@ -1,0 +1,130 @@
+{# Email-safe report: tables and inline styles only, no scripts, no external CSS or images. #}
+{# Citation numbers match the Sources list at the end; a cited URL not in that list shows as a plain link mark. #}
+{% macro cites(urls) %}{% for u in urls if u | safe_url %}<sup><a href="{{ u }}" style="color:#2563eb;text-decoration:none;">[{{ source_numbers.get(u, '↗') }}]</a></sup>{% endfor %}{% endmacro %}
+{% macro basis_tag(b) %}{% if b == 'interpretation' %} <span style="color:#6b7280;font-size:12px;">(interpretation)</span>{% endif %}{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:760px;background:#ffffff;border-radius:8px;font-family:Arial,Helvetica,sans-serif;color:#111827;font-size:14px;line-height:1.5;">
+<tr><td style="padding:28px 32px 8px;">
+  <h1 style="margin:0 0 4px;font-size:22px;">{{ title }}</h1>
+  <p style="margin:0;color:#6b7280;font-size:12px;">Generated {{ generated_at }}{% if model %} · {{ model }}{% endif %}</p>
+</td></tr>
+
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Executive summary</h2>
+  <p style="margin:0;white-space:pre-line;">{{ executive_summary }}</p>
+</td></tr>
+
+{% if comparison %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Side-by-side comparison</h2>
+  <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+    <tr style="background:#f9fafb;">
+      <th align="left" style="border:1px solid #e5e7eb;">&nbsp;</th>
+      {% for name in companies %}<th align="left" style="border:1px solid #e5e7eb;">{{ name }}</th>{% endfor %}
+    </tr>
+    {% for row in comparison %}
+    <tr>
+      <th align="left" valign="top" style="border:1px solid #e5e7eb;background:#f9fafb;">{{ row.dimension | dimension }}</th>
+      {% for name in companies %}
+      {% set v = (row["values"] or {}).get(name) or {} %}
+      <td valign="top" style="border:1px solid #e5e7eb;{% if v.get('status') != 'sourced' %}color:#9ca3af;{% endif %}">
+        {{ v.get('value') or 'Not found in sources' }}{{ cites(v.get('source_urls') or []) }}
+      </td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</td></tr>
+{% endif %}
+
+{% if profiles %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Company profiles</h2>
+  {% for p in profiles %}
+  <h3 style="margin:12px 0 4px;font-size:15px;">{{ p.get('name') }}{% if p.get('role') == 'customer' %} <span style="color:#6b7280;font-size:12px;font-weight:normal;">(you)</span>{% endif %}</h3>
+  {% if p.get('website') | safe_url %}<p style="margin:0 0 4px;font-size:12px;"><a href="{{ p.get('website') }}" style="color:#2563eb;">{{ p.get('website') }}</a></p>{% endif %}
+  <p style="margin:0 0 6px;">{{ p.get('summary') or '' }}</p>
+  {% if p.get('facts') %}
+  <ul style="margin:0 0 8px;padding-left:20px;">
+    {% for f in p.get('facts') %}<li><strong>{{ f.get('dimension') | dimension }}:</strong> {{ f.get('claim') }}{{ cites([f.get('source_url')]) }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+</td></tr>
+{% endif %}
+
+{% if differentiators %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Key differentiators</h2>
+  <ul style="margin:0;padding-left:20px;">
+    {% for d in differentiators %}<li><strong>{{ d.get('company') }}:</strong> {{ d.get('point') }}{{ cites(d.get('source_urls') or []) }}</li>{% endfor %}
+  </ul>
+</td></tr>
+{% endif %}
+
+{% if strengths_weaknesses %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Strengths and weaknesses</h2>
+  <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+    <tr style="background:#f9fafb;"><th align="left" style="border:1px solid #e5e7eb;">Company</th><th align="left" style="border:1px solid #e5e7eb;">Strengths</th><th align="left" style="border:1px solid #e5e7eb;">Weaknesses</th></tr>
+    {% for e in strengths_weaknesses %}
+    <tr>
+      <th align="left" valign="top" style="border:1px solid #e5e7eb;">{{ e.get('company') }}</th>
+      <td valign="top" style="border:1px solid #e5e7eb;">{% for s in e.get('strengths') or [] %}• {{ s }}<br>{% else %}<span style="color:#9ca3af;">None identified</span>{% endfor %}</td>
+      <td valign="top" style="border:1px solid #e5e7eb;">{% for s in e.get('weaknesses') or [] %}• {{ s }}<br>{% else %}<span style="color:#9ca3af;">None identified</span>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</td></tr>
+{% endif %}
+
+{% for heading, items in [('Opportunities', opportunities), ('Threats', threats)] if items %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">{{ heading }}</h2>
+  <ul style="margin:0;padding-left:20px;">
+    {% for x in items %}<li>{{ x.get('text') }}{{ cites(x.get('source_urls') or []) }}{{ basis_tag(x.get('basis')) }}</li>{% endfor %}
+  </ul>
+</td></tr>
+{% endfor %}
+
+{% if recommendations %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Recommendations for {{ company }}</h2>
+  <ol style="margin:0;padding-left:20px;">
+    {% for r in recommendations %}<li style="margin-bottom:6px;"><strong>{{ r.get('action') }}</strong>{{ basis_tag(r.get('basis')) }}<br><span style="color:#374151;">{{ r.get('rationale') }}</span></li>{% endfor %}
+  </ol>
+</td></tr>
+{% endif %}
+
+{% if limitations %}
+<tr><td style="padding:16px 32px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Limitations</h2>
+  <ul style="margin:0;padding-left:20px;color:#4b5563;">
+    {% for l in limitations %}<li>{{ l }}</li>{% endfor %}
+  </ul>
+</td></tr>
+{% endif %}
+
+{% if sources %}
+<tr><td style="padding:16px 32px 28px;">
+  <h2 style="margin:0 0 8px;font-size:17px;">Sources</h2>
+  <ol style="margin:0;padding-left:20px;font-size:12px;color:#4b5563;">
+    {% for s in sources %}<li><a href="{{ s.url }}" style="color:#2563eb;word-break:break-all;">{{ s.url }}</a>{% if s.get('company') %} · {{ s.get('company') }}{% endif %}{% if s.get('kind') == 'search_result' %} · search result{% endif %}{% if s.get('ok') is false %} · <em>could not be fetched</em>{% endif %}</li>{% endfor %}
+  </ol>
+</td></tr>
+{% endif %}
+</table>
+<p style="font-family:Arial,Helvetica,sans-serif;color:#9ca3af;font-size:11px;margin:12px 0 0;">Automated analysis from public web sources. Check important facts before acting on them.</p>
+</td></tr>
+</table>
+</body>
+</html>

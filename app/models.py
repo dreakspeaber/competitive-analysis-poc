@@ -13,6 +13,13 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def as_utc(value: datetime | None) -> datetime | None:
+    """SQLite hands datetimes back without a zone; they were stored as UTC."""
+    if value is None or value.tzinfo is not None:
+        return value
+    return value.replace(tzinfo=timezone.utc)
+
+
 class JobStatus(str, Enum):
     queued = "queued"
     running = "running"
@@ -61,6 +68,7 @@ class OAuthState(SQLModel, table=True):
 
     state: str = Field(primary_key=True)
     customer_id: uuid.UUID = Field(foreign_key="customers.id", index=True)
+    code_verifier: str  # PKCE verifier, sent with the code exchange
     expires_at: datetime
     used_at: datetime | None = None
 
@@ -72,7 +80,7 @@ class Job(SQLModel, table=True):
     customer_id: uuid.UUID = Field(foreign_key="customers.id", index=True)
     status: JobStatus = Field(default=JobStatus.queued, index=True)
     request: dict[str, Any] = Field(sa_column=Column(JSON, nullable=False))
-    recipient_email: str
+    recipient_email: str | None = None
     send_on_complete: bool = False
     result: dict[str, Any] | None = Field(default=None, sa_column=Column(JSON, nullable=True))
     model: str | None = None
@@ -92,8 +100,8 @@ class Email(SQLModel, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     job_id: uuid.UUID = Field(foreign_key="jobs.id", index=True)
     customer_id: uuid.UUID = Field(foreign_key="customers.id", index=True)
-    email_account_id: uuid.UUID = Field(foreign_key="email_accounts.id")
-    sender_email: str
+    email_account_id: uuid.UUID | None = Field(default=None, foreign_key="email_accounts.id")
+    sender_email: str | None = None
     recipient_email: str
     status: EmailStatus = EmailStatus.pending
     gmail_message_id: str | None = None
