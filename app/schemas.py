@@ -16,34 +16,28 @@ class MeOut(BaseModel):
     id: uuid.UUID
     name: str
     sender_email: str | None
-    user_email: str
 
 
 # --- Auth ---------------------------------------------------------------------
-
-Password = Annotated[str, StringConstraints(min_length=8, max_length=128)]
 
 
 class SignupIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    email: EmailStr
-    password: Password
-    customer_name: Name
+    name: Name
+    password: Annotated[str, StringConstraints(min_length=8, max_length=128)]
 
 
 class LoginIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    email: EmailStr
+    name: Name
     password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
 
 
-class UserOut(BaseModel):
+class CustomerOut(BaseModel):
     id: uuid.UUID
-    email: str
-    customer_id: uuid.UUID
-    customer_name: str
+    name: str
     created_at: datetime
 
 

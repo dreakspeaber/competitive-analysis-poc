@@ -1,4 +1,4 @@
-"""Hashing for passwords, API keys and tokens, and Fernet encryption for refresh tokens."""
+"""Hashing for passwords and tokens, and Fernet encryption for refresh tokens."""
 
 import base64
 import hashlib
@@ -16,7 +16,7 @@ def new_token() -> str:
 
 
 def hash_secret(value: str) -> str:
-    """SHA-256 hex digest. Only this is stored for API keys and callback tokens."""
+    """SHA-256 hex digest. Only this is stored for login and callback tokens."""
     return hashlib.sha256(value.encode()).hexdigest()
 
 
@@ -51,7 +51,7 @@ def verify_password(password: str, stored: str) -> bool:
     return hmac.compare_digest(actual, expected)
 
 
-# Checked against when the email is unknown, so a login takes as long whether or not the account exists.
+# Checked against when the customer name is unknown, so a login takes as long whether or not the account exists.
 _DUMMY_PASSWORD_HASH = hash_password(secrets.token_urlsafe(16))
 
 

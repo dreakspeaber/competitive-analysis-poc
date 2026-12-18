@@ -43,19 +43,7 @@ class Customer(SQLModel, table=True):
     __tablename__ = "customers"
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    name: str = Field(unique=True)
-    api_key_hash: str = Field(unique=True, index=True)
-    created_at: datetime = Field(default_factory=utcnow)
-
-
-class User(SQLModel, table=True):
-    """A person who signs in. Each user belongs to one customer, whose jobs and Gmail account they use."""
-
-    __tablename__ = "users"
-
-    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    customer_id: uuid.UUID = Field(foreign_key="customers.id", index=True)
-    email: str = Field(unique=True, index=True)  # stored lower-case
+    name: str = Field(unique=True, index=True)  # what the customer logs in with
     password_hash: str
     created_at: datetime = Field(default_factory=utcnow)
 
@@ -66,7 +54,7 @@ class AuthToken(SQLModel, table=True):
     __tablename__ = "auth_tokens"
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    user_id: uuid.UUID = Field(foreign_key="users.id", index=True)
+    customer_id: uuid.UUID = Field(foreign_key="customers.id", index=True)
     token_hash: str = Field(unique=True, index=True)
     created_at: datetime = Field(default_factory=utcnow)
     expires_at: datetime = Field(index=True)

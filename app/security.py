@@ -6,16 +6,15 @@ from typing import Annotated
 from fastapi import Depends, HTTPException, Security, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app.crud.users import get_valid_token, touch_token
+from app.crud.customers import get_valid_token, touch_token
 from app.db import SessionDep
-from app.models import AuthToken, Customer, User
+from app.models import AuthToken, Customer
 
 bearer_scheme = HTTPBearer(auto_error=False, description="The access_token from POST /auth/login")
 
 
 @dataclass
 class Auth:
-    user: User
     customer: Customer
     token: AuthToken
 
@@ -32,14 +31,11 @@ def current_auth(
     if credentials is None or credentials.scheme.lower() != "bearer" or not credentials.credentials:
         raise _unauthorized("Missing bearer token: send Authorization: Bearer <token> from POST /auth/login")
     record = get_valid_token(session, credentials.credentials)
-    if record is None:
-        raise _unauthorized("Invalid, expired or logged-out token")
-    user = session.get(User, record.user_id)
-    customer = session.get(Customer, user.customer_id) if user else None
-    if user is None or customer is None:
+    customer = session.get(Customer, record.customer_id) if record else None
+    if record is None or customer is None:
         raise _unauthorized("Invalid, expired or logged-out token")
     touch_token(session, record)
-    return Auth(user=user, customer=customer, token=record)
+    return Auth(customer=customer, token=record)
 
 
 CurrentAuth = Annotated[Auth, Depends(current_auth)]

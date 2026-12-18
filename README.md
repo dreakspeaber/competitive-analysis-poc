@@ -12,7 +12,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # then fill in the values
-python -m scripts.seed_customers   # prints Customer A and B login emails and passwords once
+python -m scripts.seed_customers   # prints Customer A and B passwords once
 fastapi dev app/main.py     # http://localhost:8000/docs
 ```
 
@@ -28,10 +28,10 @@ only their SHA-256 hash is stored, and passwords are stored as salted scrypt. A 
 
 | Method and path | Does |
 |---|---|
-| `POST /auth/signup` | Creates a customer and its first user: `email`, `password` (8+ characters), `customer_name` |
-| `POST /auth/login` | `email`, `password` → `access_token`, `token_type`, `expires_at`, `expires_in_seconds` |
-| `POST /auth/logout` | Ends this token; `?all=true` ends every token of the user |
-| `GET /me` | The signed-in user's customer, email, and the connected sender address |
+| `POST /auth/signup` | Creates a customer: `name` (unique) and `password` (8+ characters) |
+| `POST /auth/login` | `name`, `password` → `access_token`, `token_type`, `expires_at`, `expires_in_seconds` |
+| `POST /auth/logout` | Ends this token; `?all=true` ends every token of the customer |
+| `GET /me` | The signed-in customer, and the connected sender address |
 | `POST /oauth/google/start` | Returns Google's consent URL (PKCE, `gmail.send` + email only, valid 10 minutes) |
 | `GET /oauth/google/callback` | Google redirects the browser here; stores the encrypted refresh token |
 | `GET /me/email-account` | The connected Gmail account and its status (`active`, `revoked`, `error`) |
@@ -50,7 +50,7 @@ Code layout: `app/routers/` holds the HTTP layer, and `app/services/` holds the 
 
 ```bash
 TOKEN=$(curl -s -X POST localhost:8000/auth/login -H 'Content-Type: application/json' \
-  -d '{"email": "customer-a@example.com", "password": "<printed by the seed script>"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+  -d '{"name": "Customer A", "password": "<printed by the seed script>"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
 H="Authorization: Bearer $TOKEN"
 # 1. Connect Gmail: open the returned URL in a browser signed in to the sending account
 curl -s -X POST localhost:8000/oauth/google/start -H "$H"
