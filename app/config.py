@@ -1,4 +1,4 @@
-from pydantic import SecretStr
+from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,7 +14,13 @@ class Settings(BaseSettings):
     google_client_secret: SecretStr = SecretStr("")
     google_redirect_uri: str = "http://localhost:8000/oauth/google/callback"
 
-    n8n_webhook_url: str = "http://localhost:5678/webhook/competitive-analysis"
+    # Where n8n runs, as this machine reaches it. The webhook URL is built from these unless N8N_WEBHOOK_URL is set.
+    n8n_host: str = "localhost"
+    n8n_port: int = 5678
+    n8n_webhook_path: str = "competitive-analysis"
+    n8n_webhook_url: str = ""
+    # A running n8n container to load the workflow into (docker exec). Empty: the service in n8n/docker-compose.yml.
+    n8n_container: str = ""
     n8n_trigger_secret: SecretStr = SecretStr("")
     n8n_callback_secret: SecretStr = SecretStr("")
     callback_base_url: str = "http://host.docker.internal:8000"
@@ -31,6 +37,16 @@ class Settings(BaseSettings):
     watchdog_interval_seconds: int = 60
     # First wait before retrying a Gmail 429/5xx; doubles each try.
     gmail_retry_base_seconds: float = 1.0
+
+    @property
+    def n8n_base_url(self) -> str:
+        return f"http://{self.n8n_host}:{self.n8n_port}"
+
+    @model_validator(mode="after")
+    def _derive_webhook_url(self) -> "Settings":
+        if not self.n8n_webhook_url:
+            self.n8n_webhook_url = f"{self.n8n_base_url}/webhook/{self.n8n_webhook_path}"
+        return self
 
 
 settings = Settings()
